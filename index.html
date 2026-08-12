@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PICEK.SI | Uradni portal Ministrstva za Piceke</title>
+  <title>PICEK.SI | URADNI PORTAL MINISTRSTVA ZA PICEKE</title>
   <style>
     :root {
       --bg-color: #fdf6e3;
@@ -13,15 +13,15 @@
       --dark-color: #001219;
       --card-bg: #ffffff;
       --gold-color: #ffd700;
-      --font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      --mono-font: 'Courier New', Courier, monospace;
+      --font-stack: 'Courier New', Courier, monospace;
+      --sans-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: var(--font-family);
+      font-family: var(--font-stack);
     }
 
     body {
@@ -30,57 +30,45 @@
       text-align: center;
       padding: 15px;
       position: relative;
+      transition: background-color 0.3s ease;
       overflow-x: hidden;
       min-height: 100vh;
-      transition: background-color 0.3s ease;
     }
 
-    body.alarm-active {
-      background-color: #ffe6e6 !important;
-      animation: emergencyFlash 0.5s infinite alternate;
+    /* Vacuum alarm flashing state */
+    body.vacuum-alarm-active {
+      animation: redFlash 0.5s infinite alternate;
     }
 
-    @keyframes emergencyFlash {
-      0% { background-color: #ffe6e6; }
-      100% { background-color: #ffb3b3; }
+    @keyframes redFlash {
+      0% { background-color: #ff4d4d; }
+      100% { background-color: #800000; }
     }
 
-    /* Background decorative pattern */
-    body::before {
-      content: "🐣";
-      position: absolute;
-      font-size: 18rem;
-      top: -60px;
-      left: -60px;
-      opacity: 0.04;
-      pointer-events: none;
-    }
-
-    .news-ticker {
-      background: var(--dark-color);
-      color: var(--secondary-color);
-      padding: 10px 15px;
-      font-weight: bold;
-      font-size: 0.9rem;
-      border-radius: 10px;
+    /* Live Ticker Bar */
+    .ticker-wrap {
+      width: 100%;
       max-width: 900px;
-      margin: 0 auto 15px auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      margin: 0 auto 20px auto;
+      background-color: var(--accent-color);
+      color: white;
+      padding: 10px 0;
+      font-weight: bold;
       overflow: hidden;
-    }
-
-    .ticker-content {
       white-space: nowrap;
-      animation: marquee 22s linear infinite;
-      font-family: var(--mono-font);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      border-radius: 10px;
     }
 
-    @keyframes marquee {
-      0% { transform: translateX(100%); }
-      100% { transform: translateX(-100%); }
+    .ticker-text {
+      display: inline-block;
+      padding-left: 100%;
+      animation: ticker 24s linear infinite;
+    }
+
+    @keyframes ticker {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-100%, 0, 0); }
     }
 
     header {
@@ -94,24 +82,21 @@
     }
 
     .title {
-      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-size: clamp(1.8rem, 5vw, 3.2rem);
       color: var(--accent-color);
       font-weight: 900;
       text-transform: uppercase;
       letter-spacing: -1px;
       line-height: 1.1;
-      font-family: var(--mono-font);
     }
 
     .subtitle {
-      font-size: clamp(0.95rem, 2.5vw, 1.15rem);
+      font-size: clamp(0.95rem, 2.5vw, 1.1rem);
       margin-top: 12px;
       font-style: italic;
       color: var(--dark-color);
-      max-width: 750px;
-      margin-left: auto;
-      margin-right: auto;
       line-height: 1.4;
+      font-family: var(--sans-font);
     }
 
     .card {
@@ -121,194 +106,121 @@
       max-width: 750px;
       margin: 20px auto;
       box-shadow: 0 10px 25px rgba(0,0,0,0.08);
-      border: 3px solid var(--primary-color);
+      border: 4px solid var(--primary-color);
       position: relative;
-    }
-
-    .card h2 {
-      font-size: clamp(1.2rem, 3.5vw, 1.6rem);
-      color: var(--dark-color);
-      margin-bottom: 10px;
-      line-height: 1.3;
-    }
-
-    .card p {
-      font-size: clamp(0.9rem, 2.5vw, 1rem);
-      opacity: 0.9;
-      line-height: 1.4;
+      overflow: hidden;
+      text-align: center;
     }
 
     .btn {
       background-color: var(--accent-color);
-      color: #ffffff;
+      color: white;
       border: none;
-      padding: 14px 28px;
-      font-size: clamp(1rem, 2.5vw, 1.15rem);
-      font-weight: 800;
+      padding: 12px 24px;
+      font-size: 1.1rem;
+      font-weight: bold;
       border-radius: 50px;
       cursor: pointer;
-      transition: all 0.15s ease-in-out;
-      margin: 12px 5px;
-      box-shadow: 0 5px 0 #8c0000;
+      transition: all 0.15s ease;
+      margin: 10px 5px;
+      box-shadow: 0 4px 0 #8c0000;
       text-transform: uppercase;
       display: inline-block;
       user-select: none;
     }
 
     .btn:hover {
-      background-color: #b00000;
+      background-color: #a00000;
       transform: translateY(-2px);
     }
 
     .btn:active {
       transform: translateY(3px);
-      box-shadow: 0 2px 0 #8c0000;
+      box-shadow: none;
     }
 
     .btn-alarm {
       background-color: #d00000;
-      box-shadow: 0 6px 0 #600000;
-      font-size: 1.2rem;
-      animation: pulseBtn 1.5s infinite;
+      border: 2px solid #fff;
+      font-size: 1.1rem;
+      animation: pulse 1.5s infinite;
     }
 
-    @keyframes pulseBtn {
+    @keyframes pulse {
       0% { transform: scale(1); }
       50% { transform: scale(1.03); }
       100% { transform: scale(1); }
     }
 
-    .chicken-stage {
+    .chicken-container {
       position: relative;
-      display: inline-block;
-      margin: 15px 0;
-      overflow: visible;
+      min-height: 180px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
     }
 
     .chicken-avatar {
-      font-size: clamp(6rem, 15vw, 9rem);
+      font-size: clamp(6rem, 15vw, 8.5rem);
+      margin: 10px 0;
       cursor: pointer;
       user-select: none;
       display: inline-block;
-      transition: transform 0.1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-      filter: drop-shadow(0 10px 8px rgba(0,0,0,0.15));
-      position: relative;
+      transition: transform 0.15s ease-out;
     }
 
-    .chicken-avatar:hover {
-      transform: scale(1.08) rotate(-3deg);
-    }
-
-    .chicken-avatar.golden {
-      filter: drop-shadow(0 0 25px rgba(255, 215, 0, 0.9));
-      animation: goldenGlow 1.5s infinite alternate;
-    }
-
-    .chicken-avatar.running-panic {
-      animation: panicRun 2s linear infinite;
+    .running-panic {
+      animation: panicRun 0.4s infinite alternate ease-in-out !important;
     }
 
     @keyframes panicRun {
-      0% { transform: translateX(-250px) scaleX(1) rotate(15deg); }
-      49% { transform: translateX(250px) scaleX(1) rotate(-15deg); }
-      50% { transform: translateX(250px) scaleX(-1) rotate(15deg); }
-      99% { transform: translateX(-250px) scaleX(-1) rotate(-15deg); }
-      100% { transform: translateX(-250px) scaleX(1) rotate(15deg); }
+      0% { transform: translateX(-120px) rotate(-25deg) scale(1.1); }
+      100% { transform: translateX(120px) rotate(25deg) scale(1.1); }
     }
 
-    @keyframes goldenGlow {
-      0% { filter: drop-shadow(0 0 15px #ffd700); }
-      100% { filter: drop-shadow(0 0 35px #ff8c00); }
+    .golden-picek {
+      filter: drop-shadow(0 0 20px gold);
     }
 
-    .golden-badge {
-      display: none;
-      background: linear-gradient(45deg, #ffd700, #ff8c00);
-      color: #000;
-      font-weight: 900;
-      padding: 6px 16px;
-      border-radius: 20px;
-      font-size: 0.9rem;
-      margin-top: 5px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-    }
-
-    .floating-text {
-      position: absolute;
-      color: var(--accent-color);
-      font-weight: 900;
-      font-size: 1.5rem;
-      pointer-events: none;
-      animation: floatUp 0.8s ease-out forwards;
-      font-family: var(--mono-font);
-      z-index: 10;
-    }
-
-    @keyframes floatUp {
-      0% { opacity: 1; transform: translateY(0) scale(1); }
-      100% { opacity: 0; transform: translateY(-60px) scale(1.5); }
-    }
-
-    .translator-input {
+    input[type="text"], select, textarea {
       width: 100%;
       max-width: 500px;
-      padding: 14px;
-      border: 3px solid var(--primary-color);
-      border-radius: 12px;
-      font-size: 1.05rem;
-      margin-top: 15px;
-      outline: none;
-      text-align: center;
-    }
-
-    .translator-output {
-      background: #f8f9fa;
-      border: 2px dashed #ccc;
-      border-radius: 12px;
-      padding: 15px;
-      margin-top: 15px;
-      font-weight: 800;
-      font-size: 1.2rem;
-      color: var(--accent-color);
-      word-wrap: break-word;
-      min-height: 55px;
-    }
-
-    .egg-wisdom {
-      font-size: 5rem;
-      cursor: pointer;
-      user-select: none;
-      display: inline-block;
-      transition: transform 0.2s ease;
-      margin: 15px 0;
-    }
-
-    .egg-wisdom:hover {
-      transform: scale(1.15) rotate(5deg);
-    }
-
-    .egg-wisdom.wobble {
-      animation: eggWobble 0.5s ease-in-out;
-    }
-
-    @keyframes eggWobble {
-      0% { transform: rotate(0deg); }
-      25% { transform: rotate(-15deg); }
-      50% { transform: rotate(15deg); }
-      75% { transform: rotate(-10deg); }
-      100% { transform: rotate(0deg); }
-    }
-
-    .horoscope-select {
-      padding: 12px 20px;
-      border-radius: 25px;
+      padding: 12px;
+      margin: 10px 0;
       border: 2px solid var(--primary-color);
+      border-radius: 10px;
       font-size: 1rem;
-      font-weight: bold;
-      background: white;
-      cursor: pointer;
-      margin-top: 10px;
-      outline: none;
+      background: #fff8f0;
+      color: var(--dark-color);
+      font-family: var(--sans-font);
+    }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.85);
+      z-index: 9999;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .modal-content {
+      background: #fff;
+      padding: 30px 20px;
+      border-radius: 20px;
+      border: 8px solid gold;
+      max-width: 500px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 0 30px gold;
+      animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
     }
 
     .stats-card {
@@ -356,13 +268,14 @@
       letter-spacing: 0.5px;
       margin-bottom: 8px;
       line-height: 1.2;
+      font-family: var(--sans-font);
     }
 
     .stat-value {
       font-size: clamp(1.1rem, 3vw, 1.35rem);
       font-weight: 900;
       color: var(--accent-color);
-      font-family: var(--mono-font);
+      font-family: var(--font-stack);
       line-height: 1.25;
     }
 
@@ -371,243 +284,248 @@
       color: #666;
       margin-top: 6px;
       font-style: italic;
+      font-family: var(--sans-font);
     }
 
-    .road-generator {
-      background-color: var(--dark-color);
-      color: #ffffff;
-      border-color: var(--primary-color);
+    .horoscope-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      gap: 12px;
+      margin-top: 20px;
     }
 
-    .road-generator h2 {
-      color: var(--secondary-color);
-    }
-
-    #cross-reason {
-      font-size: clamp(1.1rem, 3vw, 1.35rem);
-      font-weight: 700;
-      margin-top: 15px;
-      min-height: 60px;
-      font-style: italic;
-      color: #f8f9fa;
+    .horoscope-btn {
+      background: #fff8f0;
+      border: 2px solid var(--secondary-color);
+      border-radius: 12px;
+      padding: 12px 5px;
+      cursor: pointer;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 10px;
-      background: rgba(255,255,255,0.07);
-      border-radius: 10px;
-      border: 1px dashed rgba(255,255,255,0.2);
-    }
-
-    .scanner-result {
+      gap: 8px;
+      transition: all 0.2s ease;
+      font-family: var(--sans-font);
       font-weight: bold;
-      margin-top: 15px;
-      font-size: clamp(1rem, 3vw, 1.2rem);
-      min-height: 50px;
-      padding: 12px;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.3s ease;
+      color: var(--dark-color);
+      font-size: 0.9rem;
     }
 
-    .scanner-result.active-scan {
-      background-color: #fff3cd;
-      color: #856404;
-      border: 2px dashed #ffeeba;
+    .horoscope-btn:hover {
+      background: var(--secondary-color);
+      color: white;
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
     }
 
-    .modal-overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(0,0,0,0.85);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 9999;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s ease;
+    .horoscope-btn .h-icon {
+      font-size: 2rem;
+    }
+
+    .horoscope-result-box {
+      margin-top: 25px;
+      background: #f1faee;
+      border: 3px dashed #457b9d;
+      border-radius: 15px;
       padding: 20px;
+      display: none;
+      animation: popIn 0.3s ease-out;
+      text-align: left;
     }
 
-    .modal-overlay.active {
-      opacity: 1;
-      pointer-events: auto;
+    .h-title {
+      color: #1d3557;
+      border-bottom: 2px solid #a8dadc;
+      padding-bottom: 10px;
+      margin-bottom: 15px;
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
-    .modal-box {
-      background: #ffffff;
-      border: 8px solid var(--gold-color);
-      border-radius: 25px;
-      padding: 30px 20px;
-      max-width: 550px;
-      width: 100%;
+    .h-text {
+      font-size: 1.1rem;
+      line-height: 1.5;
+      font-style: italic;
+      margin-bottom: 20px;
+    }
+
+    .h-extras {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+      font-family: var(--sans-font);
+      font-size: 0.9rem;
+    }
+
+    .h-extra-item {
+      background: white;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #e9ecef;
       text-align: center;
-      box-shadow: 0 0 50px rgba(255, 215, 0, 0.8);
-      transform: scale(0.8);
-      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-      position: relative;
+    }
+    
+    .h-extra-item strong {
+      display: block;
+      color: #e63946;
+      font-size: 1.1rem;
+      margin-top: 5px;
     }
 
-    .modal-overlay.active .modal-box {
-      transform: scale(1);
-    }
-
-    .diploma-title {
-      font-size: 1.8rem;
-      color: var(--accent-color);
-      font-weight: 900;
-      font-family: var(--mono-font);
-      margin-bottom: 10px;
-    }
-
-    .diploma-seal {
-      font-size: 4.5rem;
-      margin: 15px 0;
+    #picek-canvas {
+      border: 3px dashed var(--primary-color);
+      border-radius: 10px;
+      background: #fff;
+      cursor: crosshair;
+      margin-top: 10px;
+      max-width: 100%;
     }
 
     footer {
       margin-top: 40px;
-      padding: 20px 10px;
       font-size: 0.85rem;
       opacity: 0.85;
-      border-top: 1px solid rgba(0,0,0,0.1);
-      line-height: 1.5;
+      padding-top: 15px;
+      border-top: 2px dashed var(--primary-color);
+      font-family: var(--sans-font);
     }
   </style>
 </head>
 <body>
 
-  <div class="news-ticker">
-    <span>🚨 NUJNE NOVICE:</span>
-    <div class="ticker-content" id="news-ticker-text">
-      Sosedov Franci je prižgal sesalec – Stopnja nevarnosti: RDEČA 🚨 | Kukuruzni indeks v porastu za +4% 🌽 | Picek Franci uradno okronan za "Piceka leta 2026" 👑 | Prečkanje ceste začasno omejeno zaradi prevelikega števila radovednih kokoši 🛣️
+  <div class="ticker-wrap">
+    <div class="ticker-text">
+      🚨 NUJNO OPOZORILO MINISTRSTVA: Sosedov Franci je vklopil sesalec! Stopnja nevarnosti: RDEČA! 🌾 Kukuruz je dosegel rekordno vrednost na borzi v Dupleku! 🐔 VIP Diplome so na voljo ob 100 klikih!
     </div>
   </div>
 
   <header>
-    <h1 class="title">🐔 URADNI PORTAL MINISTRSTVA ZA PICEKE 🐔</h1>
-    <p class="subtitle">Dobrodošli na <strong>Picek.si</strong> – edini spletni strani v Sloveniji, katera zagotavlja 0 % koristnih informacij ter 100 % uradnega kokodakanja.</p>
+    <h1 class="title">🐔 MINISTRSTVO ZA PICEKE 🐔</h1>
+    <p class="subtitle">Uradni portal vseh picekov, kokoši in petelinov. Če bi picek znal brati, bi bil zelo ponosen.</p>
   </header>
 
   <main>
-    <!-- Chicken Clicker Stage -->
+    <!-- RED VACUUM ALARM CARD -->
+    <div class="card" style="border-color: var(--accent-color);">
+      <h2>🚨 RDEČI ALARM: "SESALEC FRANCIJA"</h2>
+      <p>Sproži 10-sekundno paniko, rdeče utripanje in predvajanje <code>chick-scared.mp3</code>!</p>
+      <button id="alarm-btn" class="btn btn-alarm" onclick="triggerVacuumAlarm()">🚨 SPROŽI RDEČI ALARM (SESALEC FRANCIJA)</button>
+    </div>
+
+    <!-- INTERACTIVE CHICKEN CARD -->
     <div class="card">
-      <h2>PRITISNI PICEKA ZA GLASEN "KOKO-DAK!" 🔊</h2>
-      <p>Vsak klik generira avtentičen zvočni signal piceka in poveča svetovno zalogo kokodakanja.</p>
+      <h2 id="chicken-status-title">PRITISNI PICEKA! 🐥</h2>
+      <p>Klikaj na piceka za kokodakanje. Ob 100 klikih odraste in prejmeš VIP Diplomo!</p>
+      <div class="chicken-container">
+        <div id="chicken" class="chicken-avatar">🐥</div>
+      </div>
+      <p style="font-size: 1.2rem; margin: 10px 0;">Števec kokodakanja: <strong id="cluck-count" style="color: var(--accent-color); font-size: 1.8rem;">0</strong></p>
+      <button id="cluck-btn" class="btn">KOKO-DAK! 🔊</button>
+    </div>
+
+    <!-- WHY DID THE CHICKEN CROSS THE ROAD GENERATOR -->
+    <div class="card" style="background: #1d3557; color: white;">
+      <h2>ZAKAJ JE PICEK PREČKAL CESTO?</h2>
+      <p style="font-size: 0.9rem; opacity: 0.9;">Uradna preiskava Ministrstva z naključnimi odgovori s terena.</p>
+      <button id="cross-btn" class="btn" style="background-color: var(--primary-color); box-shadow: 0 4px 0 #d46900;">GENERIRAJ RAZLOG 🛣️</button>
+      <div id="cross-reason" style="margin-top: 15px; font-size: 1.2rem; font-style: italic; min-height: 50px;">... (čakamo na klic iz gnezda) ...</div>
+    </div>
+
+    <!-- CHICKEN TRANSLATOR -->
+    <div class="card">
+      <h2>🗣️ URADNI PICEK PREVAJALNIK</h2>
+      <p>Vpiši človeško besedilo in ga preprevaj v čisto kurjo govorico!</p>
+      <input type="text" id="human-text" placeholder="Npr. 'Danes je lep dan za kukuruz'">
+      <br>
+      <button id="translate-btn" class="btn">PREVEDI V PICEK-JŠČINO 🐔</button>
+      <div id="translated-result" style="margin-top: 15px; font-weight: bold; font-size: 1.3rem; color: var(--accent-color); word-break: break-word;"></div>
+    </div>
+
+    <!-- NEW ADVANCED DAILY PICEK HOROSCOPE -->
+    <div class="card">
+      <h2>🔮 VELIKI DNEVNI PICEK HOROSKOP</h2>
+      <p>Klikni na svoje znamenje za obširno kurjo prerokbo in nasvete za preživetje.</p>
       
-      <div class="chicken-stage" id="chicken-stage">
-        <div id="chicken" class="chicken-avatar" title="Klikni me!">🐥</div>
-        <div id="golden-badge" class="golden-badge">👑 ZLATI PICEK MODE 👑</div>
+      <div class="horoscope-grid" id="zodiac-buttons">
+        <!-- Buttons generated by JS -->
       </div>
 
+      <div id="horoscope-result-box" class="horoscope-result-box">
+        <h3 class="h-title"><span id="h-icon-display">🔮</span> <span id="h-title-display">Tvoj Horoskop</span></h3>
+        <p class="h-text" id="h-text-display">Izberi znamenje...</p>
+        
+        <div class="h-extras">
+          <div class="h-extra-item">
+            Srečna številka:
+            <strong id="h-num">--</strong>
+          </div>
+          <div class="h-extra-item">
+            Srečno zrno:
+            <strong id="h-grain">--</strong>
+          </div>
+          <div class="h-extra-item">
+            Barva perja:
+            <strong id="h-color">--</strong>
+          </div>
+          <div class="h-extra-item">
+            Sovražnik dneva:
+            <strong id="h-enemy">--</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PICEK SCANNER -->
+    <div class="card">
+      <h2>🔬 DETEKTOR PICEKA V TEBI</h2>
+      <p>Pritisni gumb za analizo odstotka piceka v tvojem telesu.</p>
+      <button id="scan-btn" class="btn">SKENIRAJ MOJO DNK 🧬</button>
+      <div id="scan-result" style="margin-top: 15px; font-weight: bold; font-size: 1.2rem;"></div>
+    </div>
+
+    <!-- ASK SUPREME ROOSTER (LOCAL AI CHATBOT) -->
+    <div class="card" style="border-color: #7209b7;">
+      <h2 style="color: #7209b7;">🤖 VPRAŠAJ VRHOVNEGA PETELINA</h2>
+      <p>Zastavi vprašanje K.I. (Kurji Inteligenci) in prejmi modrost gnezda.</p>
+      <input type="text" id="rooster-question" placeholder="Npr. 'Kakšen je smisel življenja?'">
+      <br>
+      <button id="rooster-ask-btn" class="btn" style="background-color: #7209b7; box-shadow: 0 4px 0 #4c067a;">VPRAŠAJ PETELINA 🐔</button>
+      <div id="rooster-answer" style="margin-top: 15px; font-weight: bold; font-size: 1.1rem; color: #7209b7;"></div>
+    </div>
+
+    <!-- PICEK CANVAS ARTIST -->
+    <div class="card">
+      <h2>🎨 K.I. GENERATOR PORTRETA PICEKA</h2>
+      <p>Napiši opis (npr. 'zlati picek z očali') in ustvari unikatno sliko!</p>
+      <input type="text" id="canvas-prompt" placeholder="Npr. 'krona, vesolje, zlato'">
+      <br>
+      <button id="draw-canvas-btn" class="btn">NARIŠI PICEKA 🖌️</button>
       <div>
-        <p>Skupno število sproženih kokodakov: <strong id="cluck-count" style="font-size: 1.5rem; color: var(--accent-color);">0</strong></p>
-        <button id="cluck-btn" class="btn">🔊 KOKO-DAK!</button>
+        <canvas id="picek-canvas" width="300" height="250"></canvas>
       </div>
+      <button id="download-canvas-btn" class="btn" style="font-size: 0.85rem; padding: 8px 16px; background-color: #2a9d8f; box-shadow: 0 3px 0 #185a52;">💾 PRENESI SLIKO</button>
     </div>
 
-    <!-- NEW FEATURE 1: Emergency Vacuum Alarm -->
-    <div class="card" style="border-color: var(--accent-color); background: #fff5f5;">
-      <h2 style="color: var(--accent-color);">🚨 NUJNI ALARM: SESALEC SOSEDA FRANCIJA!</h2>
-      <p>Ob pritisku sprožite uradni alarm za paniko v kokošnjaku. Picek bo takoj začel brezglavo teči!</p>
-      <button id="alarm-btn" class="btn btn-alarm">⚠️ SPROŽI SESALNI ALARM!</button>
-      <div id="alarm-status" class="scanner-result" style="font-style: italic;">Sesalec je trenutno izklopljen. Piceki mirno pasejo pšenico.</div>
-    </div>
-
-    <!-- NEW FEATURE 2: Name Generator -->
+    <!-- PICEK-O-MAT NAME GENERATOR -->
     <div class="card">
-      <h2>🏷️ GENERATOR URADNE PICEK TITULE</h2>
-      <p>Vnesite vaše ime in Ministrstvo vam bo podelilo plemiški ali uradniški kurji naziv.</p>
-      <input type="text" id="name-input" class="translator-input" placeholder="Vpiši svoje ime (npr. Marko)...">
+      <h2>🏷️ PICEK-O-MAT (GENERATOR NAZIVOV)</h2>
+      <p>Vpiši svoje ime za uradni plemiški ali kurji naziv Ministrstva:</p>
+      <input type="text" id="user-name" placeholder="Tvoje ime...">
       <br>
-      <button id="title-btn" class="btn" style="background-color: #2a9d8f; box-shadow: 0 5px 0 #1b635a;">PODELI MI NAZIV</button>
-      <div id="title-output" class="translator-output">Čakanje na vnos kandidata...</div>
+      <button id="name-btn" class="btn">GENERIRAJ NAZIV 👑</button>
+      <div id="generated-name" style="margin-top: 15px; font-size: 1.3rem; font-weight: bold; color: var(--accent-color);"></div>
     </div>
 
-    <!-- Chicken Translator -->
+    <!-- EGG OF WISDOM -->
     <div class="card">
-      <h2>🗣️ URADNI KOKOŠJI PREVAJALNIK</h2>
-      <p>Vpišite poljubno besedilo in Ministrstvo ga bo takoj prevedlo v uradno picek-jščino.</p>
-      <input type="text" id="translator-input" class="translator-input" placeholder="Vpiši besedilo tukaj (npr. 'Gremo na kavo')..." value="Danes je lep dan za kukuruz!">
-      <div id="translator-output" class="translator-output">BOK BOK! KOKO-DAK PI-PI-PI! 🌽</div>
+      <h2>🥚 SKRIVNO JAJCE MODROSTI</h2>
+      <p>Klikni na jajce, da se zatrese in razkrije globoko modrost!</p>
+      <div id="wisdom-egg" style="font-size: 5rem; cursor: pointer; user-select: none; display: inline-block; transition: transform 0.2s;">🥚</div>
+      <div id="wisdom-text" style="margin-top: 15px; font-style: italic; font-weight: bold;"></div>
     </div>
 
-    <!-- NEW FEATURE 3: Egg of Wisdom -->
-    <div class="card">
-      <h2>🥚 JAJCE MODROSTI VRHOVNEGA PETELINA</h2>
-      <p>Kliknite na jajce za globoko filozofsko misel iz gnezda.</p>
-      <div id="egg-wisdom" class="egg-wisdom" title="Klikni jajce!">🥚</div>
-      <div id="egg-output" class="scanner-result" style="background: #f8f9fa;">Klikni jajce in razkrij modrost...</div>
-    </div>
-
-    <!-- GEMINI AI FEATURE 1: Ask Vrhovni Petelin AI -->
-    <div class="card" style="border-color: #7209b7; background: #fcf8ff;">
-      <h2 style="color: #7209b7;">🤖 K.I. VPRAŠAJ VRHOVNEGA PETELINA (GEMINI AI)</h2>
-      <p>Zastavi poljubno vprašanje Vrhovnemu Petelinu. Naša Kurja Inteligenca (K.I.) vam bo odgovorila z vidika gnezda in pšenice!</p>
-      <input type="text" id="ai-question-input" class="translator-input" placeholder="Vprašaj npr.: 'Kako uspeti v življenju?' ali 'Zakaj sosed kosi travo?'...">
-      <br>
-      <button id="ai-ask-btn" class="btn" style="background-color: #7209b7; box-shadow: 0 5px 0 #4a007a;">VPRAŠAJ PETELINA 🧠</button>
-      <div id="ai-answer-output" class="translator-output" style="color: #4a007a; min-height: 70px;">Petelin čaka na vaše vprašanje... 🐔</div>
-    </div>
-
-    <!-- GEMINI AI FEATURE 2: Image Generation AI -->
-    <div class="card" style="border-color: #4361ee; background: #f0f4ff;">
-      <h2 style="color: #4361ee;">🎨 K.I. PORTRET PICEKA (IMAGEN AI SLIKAR)</h2>
-      <p>Napiši, kakšnega piceka naj umetniška K.I. nariše za vas (npr. 'Picek kot Batman', 'Picek na traktorju').</p>
-      <input type="text" id="ai-image-input" class="translator-input" placeholder="Npr. 'Picek v vesolju z zlato krono'..." value="Picek kot kralj z zlato krono in kukuruzom v roki">
-      <br>
-      <button id="ai-img-btn" class="btn" style="background-color: #4361ee; box-shadow: 0 5px 0 #1e32aa;">NARIŠI MOJEGA PICEKA 🖌️</button>
-      <div id="ai-image-container" style="margin-top: 15px; display: none;">
-        <div id="ai-image-status" style="font-weight: bold; margin-bottom: 10px; color: #1e32aa;"></div>
-        <img id="ai-chicken-img" src="" alt="AI Picek Portret" style="max-width: 100%; height: auto; border-radius: 15px; border: 5px solid var(--gold-color); box-shadow: 0 10px 20px rgba(0,0,0,0.15); display: none;">
-      </div>
-    </div>
-
-    <!-- Road Crossing Generator -->
-    <div class="card road-generator">
-      <h2>ZAKAJ JE PICEK PREČKAL CESTO? 🛣️</h2>
-      <p>Uradna preiskovalna komisija Ministrstva za Piceke je po 10 letih analize razkrila resnico.</p>
-      <button id="cross-btn" class="btn" style="background-color: var(--primary-color); box-shadow: 0 5px 0 #c76700;">GENERIRAJ RAZLOG</button>
-      <div id="cross-reason">Klikni zgornji gumb za odkritje skrivnosti...</div>
-    </div>
-
-    <!-- Chicken Horoscope -->
-    <div class="card">
-      <h2>🔮 DNEVNI PICEK HOROSKOP</h2>
-      <p>Izberite vaše astrološko znamenje za napoved s strani Vrhovnega Petelina.</p>
-      <select id="horoscope-select" class="horoscope-select">
-        <option value="oven">♈ Oven (21. marec - 19. april)</option>
-        <option value="bik">♉ Bik (20. april - 20. maj)</option>
-        <option value="dvojcka">♊ Dvojčka (21. maj - 20. junij)</option>
-        <option value="rak">♋ Rak (21. junij - 22. julij)</option>
-        <option value="lev">♌ Lev (23. julij - 22. avgust)</option>
-        <option value="devica">♍ Devica (23. avgust - 22. september)</option>
-        <option value="tehtnica">♎ Tehtnica (23. september - 22. oktober)</option>
-        <option value="skorpijon">♏ Škorpijon (23. oktober - 21. november)</option>
-        <option value="strelec">♐ Strelec (22. november - 21. december)</option>
-        <option value="kozorog">♑ Kozorog (22. december - 19. januar)</option>
-        <option value="vodnar">♒ Vodnar (20. januar - 18. februar)</option>
-        <option value="ribi">♓ Ribi (19. februar - 20. marec)</option>
-      </select>
-      <button id="horoscope-btn" class="btn" style="background-color: #3a0ca3; box-shadow: 0 5px 0 #1a0066;">PREBERI DNEVNO USODO</button>
-      <div id="horoscope-result" class="scanner-result">Izberite znamenje in sprožite preroštvo.</div>
-    </div>
-
-    <!-- Picek Scanner -->
-    <div class="card">
-      <h2>DETEKTOR SKRITEGA PICEKA V TEBI 🔬</h2>
-      <p>Skeniramo vašo raven želje po kukuruzu in jutranjem kokodakanju.</p>
-      <button id="scan-btn" class="btn">ZAZNAJ MOJ NIVO PICEKA</button>
-      <div id="scan-result" class="scanner-result">Čakanje na skeniranje...</div>
-    </div>
-
-    <!-- Resized & Styled Stats Section -->
     <div class="card stats-card">
       <h2>URADNA (IN POVSEM NESMISELNA) PICEK STATISTIKA</h2>
       <p>Spodnji podatki so osveženi v realnem času s pomočjo napredne kurje inteligence (K.I.).</p>
@@ -660,497 +578,418 @@
     </div>
   </main>
 
-  <div id="milestone-modal" class="modal-overlay">
-    <div class="modal-box">
-      <div class="diploma-seal">🏆👑🐥</div>
-      <h2 class="diploma-title">URADNA DIPLOMA PICEKA LETA!</h2>
-      <p style="font-size: 1.1rem; margin: 15px 0; line-height: 1.5;">
-        Čestitke! Dosegli ste <strong>100 KOKODAKOV</strong>! <br>
-        Ministrstvo za Piceke vam s tem podeljuje uradni častni naziv:
-      </p>
-      <div style="background: var(--bg-color); border: 2px dashed var(--primary-color); padding: 12px; border-radius: 12px; font-weight: 900; font-size: 1.3rem; color: var(--accent-color); margin-bottom: 20px;">
-        🌟 V.I.P. (VERY IMPORTANT PICEK) 🌟
-      </div>
-      <p style="font-size: 0.9rem; font-style: italic; color: #555;">Odklopljen je ZLATI PICEK MODE!</p>
-      <button id="close-modal-btn" class="btn" style="background: var(--gold-color); color: #000; box-shadow: 0 5px 0 #c7a700; margin-top: 15px;">SPREJMI NAZIV IN KOKODAKAJ NAPREJ!</button>
+  <!-- VIP DIPLOMA MODAL -->
+  <div id="diploma-modal" class="modal-overlay">
+    <div class="modal-content">
+      <h1 style="font-size: 2.2rem; color: gold;">🏆 ČESTITKE! 🏆</h1>
+      <h2 style="margin-top: 10px; color: var(--accent-color);">URADNA DIPLOMA MINISTRSTVA</h2>
+      <p style="margin-top: 15px; font-size: 1.05rem; font-family: var(--sans-font);">Dosegel si **100 KLIKOV**! Tvoj picek je uspešno odrasel v uradno odraslo kokoš/petelina z zlato krono!</p>
+      <div style="font-size: 5rem; margin: 15px 0;">👑🐔</div>
+      <p style="font-weight: bold; font-family: var(--sans-font);">Podeljujemo ti naziv: VIP (Very Important Picek)</p>
+      <button class="btn" onclick="closeDiplomaModal()" style="margin-top: 20px; background-color: gold; color: black; box-shadow: 0 4px 0 #b8860b;">PREVZEMI VIP STATUS 👑</button>
     </div>
   </div>
 
   <footer>
-    <p><strong>PICEK.SI</strong> © 2026 | Uradni spletni dom vseh slovenskih picekov.</p>
-    <p>Noben picek ni bil poškodovan pri izdelavi te spletne strani. Vse pravice pridržane.</p>
+    <p>© 2026 Picek.si | Vse pravice pridržane za vse kure in piceke tega sveta. Ministrstvo ne odgovarja za nenadno perje.</p>
   </footer>
 
   <script>
     let cluckCount = 0;
     let grainCount = 1248910;
-    let isGoldenMode = false;
-    let isAlarming = false;
+    let scaredAudioInstance = null;
 
+    // Elements
     const chickenEl = document.getElementById('chicken');
-    const chickenStage = document.getElementById('chicken-stage');
     const cluckBtn = document.getElementById('cluck-btn');
     const cluckCountEl = document.getElementById('cluck-count');
-    const goldenBadgeEl = document.getElementById('golden-badge');
-    const scanBtn = document.getElementById('scan-btn');
-    const scanResultEl = document.getElementById('scan-result');
+    const chickenStatusTitle = document.getElementById('chicken-status-title');
     const grainCountEl = document.getElementById('grain-count');
-    const crossBtn = document.getElementById('cross-btn');
-    const crossReasonEl = document.getElementById('cross-reason');
-    const modalEl = document.getElementById('milestone-modal');
-    const closeModalBtn = document.getElementById('close-modal-btn');
-    const translatorInput = document.getElementById('translator-input');
-    const translatorOutput = document.getElementById('translator-output');
-    const horoscopeBtn = document.getElementById('horoscope-btn');
-    const horoscopeSelect = document.getElementById('horoscope-select');
-    const horoscopeResult = document.getElementById('horoscope-result');
-    const alarmBtn = document.getElementById('alarm-btn');
-    const alarmStatus = document.getElementById('alarm-status');
-    const nameInput = document.getElementById('name-input');
-    const titleBtn = document.getElementById('title-btn');
-    const titleOutput = document.getElementById('title-output');
-    const eggWisdom = document.getElementById('egg-wisdom');
-    const eggOutput = document.getElementById('egg-output');
 
-    // Gemini AI Chatbot logic
-    const aiAskBtn = document.getElementById('ai-ask-btn');
-    const aiQuestionInput = document.getElementById('ai-question-input');
-    const aiAnswerOutput = document.getElementById('ai-answer-output');
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    let audioCtx = null;
 
-    async function fetchWithBackoff(url, options, maxRetries = 3) {
-      let delay = 1000;
-      for (let i = 0; i < maxRetries; i++) {
-        try {
-          const res = await fetch(url, options);
-          if (res.ok) return await res.json();
-        } catch (e) {}
-        await new Promise(r => setTimeout(r, delay));
-        delay *= 2;
+    // Play chicken audio directly from server files with fallback synthesis
+    function playRealisticChickenSound() {
+      let audioFileName = '';
+      if (cluckCount >= 100) {
+        audioFileName = 'chicken.mp3';
+      } else {
+        const randomChick = Math.floor(Math.random() * 3) + 1;
+        audioFileName = `chick${randomChick}.mp3`;
       }
-      throw new Error("Povezava ni uspela");
+
+      const serverMp3 = new Audio(audioFileName);
+      const playPromise = serverMp3.play();
+
+      if (playPromise !== undefined) {
+        playPromise.catch(() => playSynthesizedChickenSound());
+      } else {
+        playSynthesizedChickenSound();
+      }
     }
 
-    async function askPetelinAI() {
-      const q = aiQuestionInput.value.trim();
-      if (!q) {
-        aiAnswerOutput.textContent = "⚠️ Vpišite vprašanje za Vrhovnega Petelina!";
+    // Web Audio API Synthesizer fallback
+    function playSynthesizedChickenSound() {
+      try {
+        if (!audioCtx) audioCtx = new AudioContext();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+
+        const now = audioCtx.currentTime;
+        const isAdult = cluckCount >= 100;
+        const baseFreq = isAdult ? 220 : 450;
+        const duration = isAdult ? 0.25 : 0.12;
+
+        osc.frequency.setValueAtTime(baseFreq, now);
+        osc.frequency.exponentialRampToValueAtTime(baseFreq / 2, now + duration);
+
+        gain.gain.setValueAtTime(1, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + duration);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start(now);
+        osc.stop(now + duration);
+      } catch (e) {
+        console.log("Audio synthesis not supported");
+      }
+    }
+
+    // Play scared audio during vacuum alarm (chick-scared.mp3)
+    function playScaredChickenSound() {
+      try {
+        if (scaredAudioInstance) {
+          scaredAudioInstance.pause();
+          scaredAudioInstance.currentTime = 0;
+        }
+
+        scaredAudioInstance = new Audio('chick-scared.mp3');
+        const playPromise = scaredAudioInstance.play();
+
+        if (playPromise !== undefined) {
+          playPromise.catch(() => playSynthesizedAlarmSound());
+        }
+      } catch (e) {
+        playSynthesizedAlarmSound();
+      }
+    }
+
+    function stopScaredChickenSound() {
+      if (scaredAudioInstance) {
+        scaredAudioInstance.pause();
+        scaredAudioInstance.currentTime = 0;
+      }
+    }
+
+    function playSynthesizedAlarmSound() {
+      try {
+        if (!audioCtx) audioCtx = new AudioContext();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sawtooth';
+        
+        const now = audioCtx.currentTime;
+        osc.frequency.setValueAtTime(600, now);
+        osc.frequency.linearRampToValueAtTime(300, now + 0.5);
+
+        gain.gain.setValueAtTime(0.5, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.5);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start(now);
+        osc.stop(now + 0.5);
+      } catch(e) {}
+    }
+
+    // Trigger Vacuum Alarm (10 Seconds)
+    function triggerVacuumAlarm() {
+      const alarmBtn = document.getElementById('alarm-btn');
+      const body = document.body;
+
+      if (body.classList.contains('vacuum-alarm-active')) {
+        body.classList.remove('vacuum-alarm-active');
+        chickenEl.classList.remove('running-panic');
+        alarmBtn.textContent = '🚨 SPROŽI RDEČI ALARM (SESALEC FRANCIJA)';
+        stopScaredChickenSound();
         return;
       }
 
-      aiAskBtn.disabled = true;
-      aiAnswerOutput.innerHTML = "🐥 <i>Vrhovni Petelin kljuva po tipkovnici in razmišlja...</i> ⌨️";
-
-      const systemPrompt = "Si Vrhovni Petelin in predsednik Ministrstva za Piceke na spletni strani Picek.si. Odgovarjaj v slovenščini v izjemno smešnem, absurdnem kurjem slogu. Vse življenjske težave ali vprašanja razloži skozi pšenico, kukuruz, sesalce sošeda Francija, ograje, jajca ali kikirikanje. Bodi kratek (2 do 3 stavke). Uporabljaj medmete kot 'BOK-BOK!', 'KOKO-DAK!', 'KIKIRIKI!'.";
-
-      const apiKey = "";
-      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-
-      const payload = {
-        contents: [{ parts: [{ text: q }] }],
-        systemInstruction: { parts: [{ text: systemPrompt }] }
-      };
-
-      try {
-        const data = await fetchWithBackoff(apiUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-
-        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (text) {
-          aiAnswerOutput.textContent = text;
-        } else {
-          aiAnswerOutput.textContent = "🐔 BOK-BOK! Petelin je pozabil odgovor, ker je uvidel zrno pšenice!";
-        }
-      } catch (err) {
-        aiAnswerOutput.textContent = "🚨 K.I. Petelin se je ustrašil sesalca in prekinil povezavo! Poskusite znova.";
-      } finally {
-        aiAskBtn.disabled = false;
-      }
-    }
-
-    aiAskBtn.addEventListener('click', askPetelinAI);
-
-    // Gemini Imagen Image Generator Logic
-    const aiImgBtn = document.getElementById('ai-img-btn');
-    const aiImageInput = document.getElementById('ai-image-input');
-    const aiImageContainer = document.getElementById('ai-image-container');
-    const aiChickenImg = document.getElementById('ai-chicken-img');
-    const aiImageStatus = document.getElementById('ai-image-status');
-
-    async function generateChickenImageAI() {
-      const userPrompt = aiImageInput.value.trim() || "Picek kot kralj z zlato krono";
-
-      aiImgBtn.disabled = true;
-      aiImageContainer.style.display = "block";
-      aiChickenImg.style.display = "none";
-      aiImageStatus.textContent = "🎨 Slikar Picek meša barve in slika z peresom... (počakajte trenutek)";
-
-      const apiKey = "";
-      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/imagen-4.0-generate-001:predict?key=${apiKey}`;
-      const fullPrompt = `funny humorous cartoon illustration of a chicken, cute meme style: ${userPrompt}`;
-
-      const payload = {
-        instances: [{ prompt: fullPrompt }],
-        parameters: { sampleCount: 1 }
-      };
-
-      try {
-        const data = await fetchWithBackoff(apiUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-
-        const base64 = data?.predictions?.[0]?.bytesBase64Encoded;
-        if (base64) {
-          aiChickenImg.src = `data:image/png;base64,${base64}`;
-          aiChickenImg.style.display = "inline-block";
-          aiImageStatus.textContent = `🖼️ Uradna umetnina Ministrstva: "${userPrompt}"`;
-        } else {
-          aiImageStatus.textContent = "⚠️ Slikarju je zmanjkalo barve (poskusite znova)!";
-        }
-      } catch (err) {
-        aiImageStatus.textContent = "🚨 Napaka pri slikanju! Picek je polil barvo po platnu.";
-      } finally {
-        aiImgBtn.disabled = false;
-      }
-    }
-
-    aiImgBtn.addEventListener('click', generateChickenImageAI);
-
-    let audioCtx = null;
-
-    function getAudioContext() {
-      if (!audioCtx) {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        audioCtx = new AudioContextClass();
-      }
-      if (audioCtx.state === 'suspended') {
-        audioCtx.resume();
-      }
-      return audioCtx;
-    }
-
-    function playRealisticChickenSound() {
-      try {
-        const ctx = getAudioContext();
-        const now = ctx.currentTime;
-
-        const isSquawk = Math.random() > 0.6 || isGoldenMode || isAlarming;
-
-        if (isSquawk) {
-          const osc1 = ctx.createOscillator();
-          const osc2 = ctx.createOscillator();
-          const gain = ctx.createGain();
-
-          osc1.type = 'sawtooth';
-          osc2.type = 'triangle';
-
-          const startPitch = (isGoldenMode ? 750 : (isAlarming ? 900 : 550)) + Math.random() * 100;
-          osc1.frequency.setValueAtTime(startPitch, now);
-          osc1.frequency.exponentialRampToValueAtTime(220, now + 0.35);
-
-          osc2.frequency.setValueAtTime(startPitch * 1.2, now);
-          osc2.frequency.exponentialRampToValueAtTime(180, now + 0.35);
-
-          gain.gain.setValueAtTime(0.01, now);
-          gain.gain.linearRampToValueAtTime(0.4, now + 0.05);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
-
-          osc1.connect(gain);
-          osc2.connect(gain);
-          gain.connect(ctx.destination);
-
-          osc1.start(now);
-          osc2.start(now);
-          osc1.stop(now + 0.36);
-          osc2.stop(now + 0.36);
-
-        } else {
-          for (let i = 0; i < 2; i++) {
-            const delay = i * 0.09;
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-
-            osc.type = 'triangle';
-            const pitch = 380 + (Math.random() * 60 - 30);
-            
-            osc.frequency.setValueAtTime(pitch, now + delay);
-            osc.frequency.exponentialRampToValueAtTime(160, now + delay + 0.07);
-
-            gain.gain.setValueAtTime(0.35, now + delay);
-            gain.gain.exponentialRampToValueAtTime(0.01, now + delay + 0.07);
-
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-
-            osc.start(now + delay);
-            osc.stop(now + delay + 0.08);
-          }
-        }
-      } catch (e) {
-        console.log("Audio not supported", e);
-      }
-    }
-
-    function playAlarmSiren() {
-      try {
-        const ctx = getAudioContext();
-        const now = ctx.currentTime;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-
-        osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(800, now);
-        osc.frequency.linearRampToValueAtTime(400, now + 0.4);
-        osc.frequency.linearRampToValueAtTime(800, now + 0.8);
-
-        gain.gain.setValueAtTime(0.2, now);
-        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.85);
-
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-
-        osc.start(now);
-        osc.stop(now + 0.85);
-      } catch(e){}
-    }
-
-    function playFanfareSound() {
-      try {
-        const ctx = getAudioContext();
-        const now = ctx.currentTime;
-        const notes = [261.63, 329.63, 392.00, 523.25]; // C E G C
-        notes.forEach((freq, index) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(freq, now + index * 0.12);
-          gain.gain.setValueAtTime(0.3, now + index * 0.12);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + index * 0.12 + 0.3);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now + index * 0.12);
-          osc.stop(now + index * 0.12 + 0.35);
-        });
-      } catch(e){}
-    }
-
-    function spawnFloatingText(text) {
-      const floatEl = document.createElement('div');
-      floatEl.className = 'floating-text';
-      floatEl.textContent = text;
+      body.classList.add('vacuum-alarm-active');
+      chickenEl.classList.add('running-panic');
+      alarmBtn.textContent = '🛑 USTAVI ALARM!';
       
-      const xOffset = (Math.random() * 60) - 30;
-      floatEl.style.left = `calc(50% + ${xOffset}px)`;
-      floatEl.style.top = '10px';
-
-      chickenStage.appendChild(floatEl);
+      playScaredChickenSound();
 
       setTimeout(() => {
-        floatEl.remove();
-      }, 800);
+        if (body.classList.contains('vacuum-alarm-active')) {
+          body.classList.remove('vacuum-alarm-active');
+          chickenEl.classList.remove('running-panic');
+          alarmBtn.textContent = '🚨 SPROŽI RDEČI ALARM (SESALEC FRANCIJA)';
+          stopScaredChickenSound();
+        }
+      }, 10000);
     }
 
+    // Cluck Logic
     function triggerCluck() {
       cluckCount++;
       cluckCountEl.textContent = cluckCount;
-
       playRealisticChickenSound();
 
-      const soundTexts = isGoldenMode 
-        ? ["👑 ZLATI DA-DAK!", "🌟 VIP PICEK!", "✨ KIKIRIKI!", "🐣 MEGA KOKO!"]
-        : ["KOKO-DAK!", "BOK BOK!", "PI-PI-PI!", "KUKURU-KU!", "KOKO!"];
-        
-      const randomText = soundTexts[Math.floor(Math.random() * soundTexts.length)];
-      spawnFloatingText(randomText);
+      // Scale bounce
+      chickenEl.style.transform = 'scale(1.3) rotate(' + (Math.random() * 30 - 15) + 'deg)';
+      setTimeout(() => chickenEl.style.transform = 'scale(1) rotate(0deg)', 120);
 
-      if (!isAlarming) {
-        chickenEl.style.transform = `scale(1.35) rotate(${(Math.random() * 30) - 15}deg)`;
-        setTimeout(() => {
-          chickenEl.style.transform = 'scale(1) rotate(0deg)';
-        }, 150);
-      }
-
-      // Check 100 Clucks Milestone
+      // Check 100 clucks VIP evolution
       if (cluckCount === 100) {
-        setTimeout(() => {
-          modalEl.classList.add('active');
-          playFanfareSound();
-          enableGoldenChickenMode();
-        }, 300);
+        document.getElementById('diploma-modal').style.display = 'flex';
+        chickenEl.textContent = '👑🐔';
+        chickenEl.classList.add('golden-picek');
+        chickenStatusTitle.textContent = 'URADNO ODRASEL PICEK! 👑🐔';
       }
-    }
-
-    function enableGoldenChickenMode() {
-      isGoldenMode = true;
-      chickenEl.textContent = '👑🐥';
-      chickenEl.classList.add('golden');
-      goldenBadgeEl.style.display = 'inline-block';
     }
 
     chickenEl.addEventListener('click', triggerCluck);
     cluckBtn.addEventListener('click', triggerCluck);
-    closeModalBtn.addEventListener('click', () => {
-      modalEl.classList.remove('active');
-    });
 
-    // Vacuum Alarm Feature Logic
-    alarmBtn.addEventListener('click', () => {
-      if (isAlarming) return;
-      isAlarming = true;
-
-      document.body.classList.add('alarm-active');
-      chickenEl.classList.add('running-panic');
-      alarmStatus.textContent = "🚨 POZOR! SESALEC JE PRIPLOPEJEV! PICEK BEŽI V PANIKI!";
-      alarmStatus.style.color = "#d00000";
-
-      playAlarmSiren();
-      let alarmCount = 0;
-      const alarmInterval = setInterval(() => {
-        playRealisticChickenSound();
-        spawnFloatingText("AAA! SESALEC! 🧹");
-        alarmCount++;
-        if (alarmCount >= 6) {
-          clearInterval(alarmInterval);
-          setTimeout(() => {
-            document.body.classList.remove('alarm-active');
-            chickenEl.classList.remove('running-panic');
-            alarmStatus.textContent = "✅ Sesalec je ugasnjen. Picek se je skril v slamo.";
-            alarmStatus.style.color = "#2a9d8f";
-            isAlarming = false;
-          }, 1000);
-        }
-      }, 700);
-    });
-
-    // Picek Title Generator
-    const prefixes = ["Dr.", "Graf", "Ministr", "Vitez", "Vrhovni", "Baron", "Profesor", "Kapitan"];
-    const middles = ["Puhasti", "Kukuruzni", "Kljuvajoči", "Pernati", "Hrustljavi", "Kokodakalni", "Zlati"];
-    const suffixes = ["Kukuruzovič", "Pipca Veliki", "Picek III.", "Gnezdič", "Koko Šanel", "Kokoškov", "Zrnkovič"];
-
-    titleBtn.addEventListener('click', () => {
-      const name = nameInput.value.trim();
-      if (!name) {
-        titleOutput.textContent = "⚠️ Prosimo, vpišite ime za prejem plemiškega kurjega naziva!";
-        return;
-      }
-
-      const p = prefixes[Math.floor(Math.random() * prefixes.length)];
-      const m = middles[Math.floor(Math.random() * middles.length)];
-      const s = suffixes[Math.floor(Math.random() * suffixes.length)];
-
-      titleOutput.textContent = `👑 Uradni naziv za ${name}: "${p} ${m} ${s}"!`;
-    });
-
-    // Egg Wisdom Logic
-    const eggWisdoms = [
-      "Kdor zjutraj kikirika, mu sosed prej vrže copat.",
-      "Nisi izgubljen, samo ograja je previsoka.",
-      "Bolje kukuruz v roki kot maček na strehi.",
-      "Tudi najdaljši polet piceka se konča v luži.",
-      "Ne pretvarjaj se, da si petelin, če nimaš rdečega grebena.",
-      "Jajce, ki predolgo čaka, postane trdo kuhano.",
-      "Najboljša pšenica je tista, ki pade iz sosedove vreče."
-    ];
-
-    eggWisdom.addEventListener('click', () => {
-      eggWisdom.classList.add('wobble');
-      eggOutput.textContent = "🥚 Jajce puca od modrosti...";
-
-      setTimeout(() => {
-        eggWisdom.classList.remove('wobble');
-        const randomWisdom = eggWisdoms[Math.floor(Math.random() * eggWisdoms.length)];
-        eggOutput.textContent = `✨ "${randomWisdom}"`;
-      }, 500);
-    });
-
-    function updateTranslation() {
-      const val = translatorInput.value.trim();
-      if (!val) {
-        translatorOutput.textContent = "🔊 ... (Picek tiho čaka) ...";
-        return;
-      }
-      const words = val.split(" ");
-      const picekWords = ["BOK-BOK", "KOKO-DAK", "PI-PI-PI", "KIKIRIKI", "KOKO", "CLUCK"];
-      let translated = words.map(() => picekWords[Math.floor(Math.random() * picekWords.length)]).join(" ");
-      translatorOutput.textContent = translated + " 🌽";
+    function closeDiplomaModal() {
+      document.getElementById('diploma-modal').style.display = 'none';
     }
 
-    translatorInput.addEventListener('input', updateTranslation);
+    // Why did chicken cross the road
+    const crossReasons = [
+      "Ker je na drugi strani opazil bio zrno pšenice brez GSO!",
+      "Da bi pobegnil pred sesalcem soseda Francija.",
+      "Ker je Franci iz Dupleka rekel, da je tja lažje priti.",
+      "Da bi si kupil kukuruz za 0.05 EUR ceneje.",
+      "Ker ga je zanimalo, zakaj ljudje stalno sprašujejo to isto vprašanje."
+    ];
+
+    document.getElementById('cross-btn').addEventListener('click', () => {
+      const res = document.getElementById('cross-reason');
+      res.textContent = "Preverjam poročila s terena...";
+      setTimeout(() => {
+        res.textContent = crossReasons[Math.floor(Math.random() * crossReasons.length)];
+      }, 600);
+    });
+
+    // Chicken Translator
+    document.getElementById('translate-btn').addEventListener('click', () => {
+      const text = document.getElementById('human-text').value.trim();
+      const res = document.getElementById('translated-result');
+      if (!text) {
+        res.textContent = "KOKO-DAK? (Napiši kaj!)";
+        return;
+      }
+      const words = text.split(' ');
+      const clucks = ["KOKO", "DAK", "PI-PI", "KLO-KLO", "BOK-BOK", "KUKURUZ"];
+      let translated = words.map(() => clucks[Math.floor(Math.random() * clucks.length)]).join(' ') + "!";
+      res.textContent = "🐔: " + translated;
+    });
+
+    const zodiacs = [
+      { id: 'oven', icon: '♈', name: 'Petelin (Oven)' },
+      { id: 'bik', icon: '♉', name: 'Kravji Picek (Bik)' },
+      { id: 'dvojcka', icon: '♊', name: 'Dva Piceka (Dvoj.)' },
+      { id: 'rak', icon: '♋', name: 'Raca (Rak)' },
+      { id: 'lev', icon: '♌', name: 'Kralj Kokoš (Lev)' },
+      { id: 'devica', icon: '♍', name: 'Čisto Jajce (Dev.)' },
+      { id: 'tehtnica', icon: '♎', name: 'Zrno (Tehtnica)' },
+      { id: 'skorpijon', icon: '♏', name: 'Ninja (Škorp.)' },
+      { id: 'strelec', icon: '♐', name: 'Leteči (Strelec)' },
+      { id: 'kozorog', icon: '♑', name: 'Gorski (Kozorog)' },
+      { id: 'vodnar', icon: '♒', name: 'V Luži (Vodnar)' },
+      { id: 'ribi', icon: '♓', name: 'Podmornica (Ribi)' }
+    ];
 
     const horoscopes = {
-      oven: "Danes se izogibajte sosedovemu sesalcu. Zrna pšenice bodo sladka, a pazi na mačka!",
-      bik: "Zvezde pravijo, da boste danes našli najdebelejši kukuruz v celi vasi. Ne delite ga z nikomer.",
-      dvojcka: "Pol dneva boste kokodakali na levi strani ograje, pol pa na desni. Odločite se!",
-      rak: "Jutrišnji dan bo prinesel nejasnosti glede tega, ali ste bili prej vi ali jajce. Počivajte.",
-      lev: "Vaše perje bo danes sijalo bolj kot petelinov greben. Čas je za kikirikanje na ves glas!",
-      devica: "Pospravite gnezdo. Sosedova kokoš vas opazuje in ocenjuje vašo čistočo.",
-      tehtnica: "Težko se boste odločili, katero zrno pojesti prvo. Pojejte obe!",
-      skorpijon: "Nekdo vam zavida vaše mehko perje. Bodite previdni pri prečkanju ceste.",
-      strelec: "Danes je odličen dan za visok polet (vsaj do 15 centimetrov od tal).",
-      kozorog: "Trdoglavost vam bo pomagala prebiti še tako trdo jajčno lupino.",
-      vodnar: "Sanjali boste o letenju v tople kraje, a boste končali ob traktorju. Tudi to je nekaj!",
-      ribi: "Plavanje v lužici po dežju vam bo povrnilo energijo in dobro voljo."
+      oven: "Danes boš našel posebno veliko zrno. Zleti na ograjo in se pohvali vsem sosedom!",
+      bik: "Sesalci bodo mirovali. Odličen dan za iskanje najboljše krme za hlevom.",
+      dvojcka: "Ne moreš se odločiti med pšenico in koruzo? Pojej oboje, dokler sosed ne gleda.",
+      rak: "Voda v luži je danes še posebej osvežujoča. Uživaj v kopeli, preden pride maček.",
+      lev: "Tvoj greben sije! Pokaži perje, saj ti vsi zavidajo tvoj kraljevski kokodak.",
+      devica: "Pazi, kje kljuvaš. Tla so polna prevar. Zvezde kažejo na nenadno srečanje z miško.",
+      tehtnica: "Pravica bo zadoščena – dobil boš točno tisto zrno, ki si ga prejšnji teden izgubil.",
+      skorpijon: "Bodi neopazen. Približuje se veter, ki ti lahko uniči pričesko na repu.",
+      strelec: "Danes bo tvoj poskus letenja trajal celo sekundo dlje. Zapiši se v zgodovino!",
+      kozorog: "Prečkanje ceste bo uspešno, če boš hodil po beli črti in gledal strogo naprej.",
+      vodnar: "Izumi nov način kokodakanja. Sosedje bodo zmedeni, a navdušeni nad inovacijo.",
+      ribi: "Nekdo ti bo poskusil ukrasti zrno. Bodi pametnejši in se skrij za najbližji traktor."
     };
 
-    horoscopeBtn.addEventListener('click', () => {
-      const selectedSign = horoscopeSelect.value;
-      horoscopeResult.textContent = "🔮 Vrhovni Petelini berejo zvezde...";
-      horoscopeBtn.disabled = true;
+    const luckyGrains = ["Koruza", "Pšenica", "Oves", "Ječmen", "Sončnica", "Drobtina od pice"];
+    const enemies = ["Sesalec", "Sosed Franci", "Leteča PVC vrečka", "Lokalni Maček", "Traktor", "Brezžični zvočnik"];
+    const colors = ["Zlata", "Rjava", "Bela", "Črna z rdečim", "Kukuruzno rumena"];
 
+    const zodiacContainer = document.getElementById('zodiac-buttons');
+    const resultBox = document.getElementById('horoscope-result-box');
+
+    // Build the grid of buttons
+    zodiacs.forEach(z => {
+      const btn = document.createElement('button');
+      btn.className = 'horoscope-btn';
+      btn.innerHTML = `<span class="h-icon">${z.icon}</span> <span>${z.name}</span>`;
+      btn.onclick = () => showHoroscope(z);
+      zodiacContainer.appendChild(btn);
+    });
+
+    function showHoroscope(zodiac) {
+      resultBox.style.display = 'block';
+      // Reset animation
+      resultBox.style.animation = 'none';
+      resultBox.offsetHeight; /* trigger reflow */
+      resultBox.style.animation = 'popIn 0.3s ease-out';
+
+      document.getElementById('h-icon-display').textContent = zodiac.icon;
+      document.getElementById('h-title-display').textContent = `Dnevna Prerokba: ${zodiac.name}`;
+      document.getElementById('h-text-display').textContent = horoscopes[zodiac.id];
+      
+      document.getElementById('h-num').textContent = Math.floor(Math.random() * 100) + 1;
+      document.getElementById('h-grain').textContent = luckyGrains[Math.floor(Math.random() * luckyGrains.length)];
+      document.getElementById('h-color').textContent = colors[Math.floor(Math.random() * colors.length)];
+      document.getElementById('h-enemy').textContent = enemies[Math.floor(Math.random() * enemies.length)];
+    }
+
+    // Scanner
+    const scannerDiagnoses = [
+      "99% Picek: Nujno potrebuješ kukuruz!",
+      "12% Picek: Še malo pa boš začel kokodakati v spanju.",
+      "100% VIP Picek: Glava pod krilo in spaj!"
+    ];
+
+    document.getElementById('scan-btn').addEventListener('click', () => {
+      const res = document.getElementById('scan-result');
+      res.textContent = "Skeniram DNK...";
       setTimeout(() => {
-        horoscopeResult.textContent = horoscopes[selectedSign];
-        horoscopeBtn.disabled = false;
+        res.textContent = scannerDiagnoses[Math.floor(Math.random() * scannerDiagnoses.length)];
       }, 800);
     });
 
-    const crossRoadReasons = [
-      "Ker je na drugi strani opazil bio-kukuruz s 10% popustom.",
-      "Da bi dokazal sosedovemu petelinu, da avtocesta ni ovira.",
-      "Ker je navigacija na telefonu rekla: 'Po 50 metrih prečkajte cesto'.",
-      "Da bi pobegnil pred sesalcem gospoda Francija.",
-      "Ker je slišal, da tam delijo brezplačne rdeče kapice za piceke.",
-      "Ker je hotel preveriti, zakaj je vsi ostali piceki stalno prečkajo.",
-      "Zaradi stave s sosednjo kokošjo za tri zrna pšenice.",
-      "Da bi prišel do najbližjega Wi-Fi signala za Picek.si!"
-    ];
+    // Supreme Rooster Chat Logic
+    document.getElementById('rooster-ask-btn').addEventListener('click', () => {
+      const q = document.getElementById('rooster-question').value.toLowerCase();
+      const ans = document.getElementById('rooster-answer');
+      
+      if (!q) {
+        ans.textContent = "KOKO? Postavi vprašanje!";
+        return;
+      }
 
-    crossBtn.addEventListener('click', () => {
-      crossReasonEl.textContent = "🔍 Ministrstvo preverja podatke s terena...";
-      crossBtn.disabled = true;
-
-      setTimeout(() => {
-        const randomIndex = Math.floor(Math.random() * crossRoadReasons.length);
-        crossReasonEl.textContent = `"${crossRoadReasons[randomIndex]}"`;
-        crossBtn.disabled = false;
-      }, 1000);
+      if (q.includes('denar') || q.includes('evro')) {
+        ans.textContent = "🐔 Petelin pravi: Denar ne prinese pšenice, kukuruz pa jo!";
+      } else if (q.includes('ljubezen') || q.includes('punca') || q.includes('fant')) {
+        ans.textContent = "🐔 Petelin pravi: Poišči tistega, ki ti bo pustil najdebelejše zrno.";
+      } else if (q.includes('služba') || q.includes('šola')) {
+        ans.textContent = "🐔 Petelin pravi: Zjutraj zapoj prvi, pa bodo vsi poslušali!";
+      } else {
+        ans.textContent = "🐔 Petelin pravi: KOKO-DAK! Odgovor tiči v kukuruzu in ranozjutranjem petju!";
+      }
     });
 
-    const funnyDiagnoses = [
-      "🐥 100% PICEK: Danes se raje pokrij z odejo in ne prečkaj ceste.",
-      "🐓 15% PICEK, 85% PETELIN: Zjutraj verjetno kikirikaš pred sosedi.",
-      "🍗 50% PICEK: Pol mehak, pol hrustljav. Popolna harmonija.",
-      "🚜 0% PICEK: Ti si v resnici traktorist, ki je zgrešil spletno stran.",
-      "🐣 99.9% PICEK: Stranka 'Za boljšo pšenico' te želi za predsednika!",
-      "🥚 88% PICEK: Še vedno se odločaš, ali si bil prej ti ali jajce."
-    ];
+    // Canvas AI Artist
+    const canvas = document.getElementById('picek-canvas');
+    const ctx = canvas.getContext('2d');
 
-    scanBtn.addEventListener('click', () => {
-      scanResultEl.textContent = "⏳ Analiziram prstni odtis in raven kukurudza...";
-      scanResultEl.classList.remove('active-scan');
-      scanBtn.disabled = true;
+    function drawBasePicek(prompt) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      
+      // Background
+      ctx.fillStyle = prompt.includes('vesolje') ? '#0b091a' : '#e8f8f5';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      setTimeout(() => {
-        const randomIndex = Math.floor(Math.random() * funnyDiagnoses.length);
-        scanResultEl.textContent = funnyDiagnoses[randomIndex];
-        scanResultEl.classList.add('active-scan');
-        scanBtn.disabled = false;
-      }, 1400);
+      // Body
+      ctx.beginPath();
+      ctx.arc(150, 140, 60, 0, Math.PI * 2);
+      ctx.fillStyle = prompt.includes('zlato') ? 'gold' : '#ffb703';
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = '#000';
+      ctx.stroke();
+
+      // Eye
+      ctx.beginPath();
+      ctx.arc(170, 125, 8, 0, Math.PI * 2);
+      ctx.fillStyle = '#000';
+      ctx.fill();
+
+      // Beak
+      ctx.beginPath();
+      ctx.moveTo(195, 135);
+      ctx.lineTo(220, 145);
+      ctx.lineTo(195, 155);
+      ctx.closePath();
+      ctx.fillStyle = '#e63946';
+      ctx.fill();
+      ctx.stroke();
+
+      // Crown if requested
+      if (prompt.includes('krona')) {
+        ctx.fillStyle = 'gold';
+        ctx.beginPath();
+        ctx.moveTo(130, 80);
+        ctx.lineTo(140, 50);
+        ctx.lineTo(150, 75);
+        ctx.lineTo(160, 50);
+        ctx.lineTo(170, 80);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      }
+    }
+
+    document.getElementById('draw-canvas-btn').addEventListener('click', () => {
+      const prompt = document.getElementById('canvas-prompt').value.toLowerCase();
+      drawBasePicek(prompt);
     });
 
+    document.getElementById('download-canvas-btn').addEventListener('click', () => {
+      const link = document.createElement('a');
+      link.download = 'picek-portret.png';
+      link.href = canvas.toDataURL();
+      link.click();
+    });
+
+    // Initial canvas draw
+    drawBasePicek('');
+
+    // Name Generator
+    document.getElementById('name-btn').addEventListener('click', () => {
+      const name = document.getElementById('user-name').value.trim();
+      const res = document.getElementById('generated-name');
+      if (!name) {
+        res.textContent = "Vpiši svoje ime!";
+        return;
+      }
+      const titles = ["Vrhovni Kukuruznik", "Kralj Gnezda", "Graf Pipca", "Koko Šanel", "Dr. Puhasti"];
+      res.textContent = titles[Math.floor(Math.random() * titles.length)] + " " + name;
+    });
+
+    // Wisdom Egg
+    const egg = document.getElementById('wisdom-egg');
+    const wisdomText = document.getElementById('wisdom-text');
+    const wisdoms = [
+      "Kdor zgodaj kikirika, mu sesalec ne pride do živega.",
+      "Zrno po zrno ... pa je kukuruz!",
+      "Ne prečkaj ceste, če nimaš razloga."
+    ];
+
+    egg.addEventListener('click', () => {
+      egg.style.transform = 'rotate(20deg) scale(1.2)';
+      setTimeout(() => egg.style.transform = 'rotate(-20deg) scale(1.2)', 100);
+      setTimeout(() => {
+        egg.style.transform = 'scale(1)';
+        wisdomText.textContent = wisdoms[Math.floor(Math.random() * wisdoms.length)];
+      }, 200);
+    });
+
+    // Increment grain ticker periodically
     setInterval(() => {
       grainCount += Math.floor(Math.random() * 5) + 1;
       grainCountEl.textContent = grainCount.toLocaleString('sl-SI');
