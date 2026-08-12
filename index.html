@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PICEK.SI | Uradni portal Ministrstva za Piceke</title>
+  <style>
+    :root {
+      --bg-color: #fdf6e3;
+      --primary-color: #fb8500;
+      --secondary-color: #ffb703;
+      --accent-color: #d00000;
+      --dark-color: #001219;
+      --card-bg: #ffffff;
+      --gold-color: #ffd700;
+      --font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --mono-font: 'Courier New', Courier, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-family);
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--dark-color);
+      text-align: center;
+      padding: 15px;
+      position: relative;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Background decorative pattern */
+    body::before {
+      content: "🐣";
+      position: absolute;
+      font-size: 18rem;
+      top: -60px;
+      left: -60px;
+      opacity: 0.04;
+      pointer-events: none;
+    }
+
+    .news-ticker {
+      background: var(--dark-color);
+      color: var(--secondary-color);
+      padding: 10px 15px;
+      font-weight: bold;
+      font-size: 0.9rem;
+      border-radius: 10px;
+      max-width: 900px;
+      margin: 0 auto 15px auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      overflow: hidden;
+    }
+
+    .ticker-content {
+      white-space: nowrap;
+      animation: marquee 22s linear infinite;
+      font-family: var(--mono-font);
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+
+    header {
+      margin-top: 10px;
+      margin-bottom: 25px;
+      border-bottom: 3px dashed var(--primary-color);
+      padding-bottom: 15px;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .title {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      color: var(--accent-color);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -1px;
+      line-height: 1.1;
+      font-family: var(--mono-font);
+    }
+
+    .subtitle {
+      font-size: clamp(0.95rem, 2.5vw, 1.15rem);
+      margin-top: 12px;
+      font-style: italic;
+      color: var(--dark-color);
+      max-width: 750px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.4;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 25px 20px;
+      max-width: 750px;
+      margin: 20px auto;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      border: 3px solid var(--primary-color);
+      position: relative;
+    }
+
+    .card h2 {
+      font-size: clamp(1.2rem, 3.5vw, 1.6rem);
+      color: var(--dark-color);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .card p {
+      font-size: clamp(0.9rem, 2.5vw, 1rem);
+      opacity: 0.9;
+      line-height: 1.4;
+    }
+
+    .btn {
+      background-color: var(--accent-color);
+      color: #ffffff;
+      border: none;
+      padding: 14px 28px;
+      font-size: clamp(1rem, 2.5vw, 1.15rem);
+      font-weight: 800;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.15s ease-in-out;
+      margin: 12px 5px;
+      box-shadow: 0 5px 0 #8c0000;
+      text-transform: uppercase;
+      display: inline-block;
+      user-select: none;
+    }
+
+    .btn:hover {
+      background-color: #b00000;
+      transform: translateY(-2px);
+    }
+
+    .btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #8c0000;
+    }
+
+    .chicken-stage {
+      position: relative;
+      display: inline-block;
+      margin: 15px 0;
+    }
+
+    .chicken-avatar {
+      font-size: clamp(6rem, 15vw, 9rem);
+      cursor: pointer;
+      user-select: none;
+      display: inline-block;
+      transition: transform 0.1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      filter: drop-shadow(0 10px 8px rgba(0,0,0,0.15));
+      position: relative;
+    }
+
+    .chicken-avatar:hover {
+      transform: scale(1.08) rotate(-3deg);
+    }
+
+    .chicken-avatar.golden {
+      filter: drop-shadow(0 0 25px rgba(255, 215, 0, 0.9));
+      animation: goldenGlow 1.5s infinite alternate;
+    }
+
+    @keyframes goldenGlow {
+      0% { filter: drop-shadow(0 0 15px #ffd700); }
+      100% { filter: drop-shadow(0 0 35px #ff8c00); }
+    }
+
+    .golden-badge {
+      display: none;
+      background: linear-gradient(45deg, #ffd700, #ff8c00);
+      color: #000;
+      font-weight: 900;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      margin-top: 5px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .floating-text {
+      position: absolute;
+      color: var(--accent-color);
+      font-weight: 900;
+      font-size: 1.5rem;
+      pointer-events: none;
+      animation: floatUp 0.8s ease-out forwards;
+      font-family: var(--mono-font);
+      z-index: 10;
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-60px) scale(1.5); }
+    }
+
+    .translator-input {
+      width: 100%;
+      max-width: 500px;
+      padding: 14px;
+      border: 3px solid var(--primary-color);
+      border-radius: 12px;
+      font-size: 1.05rem;
+      margin-top: 15px;
+      outline: none;
+      text-align: center;
+    }
+
+    .translator-output {
+      background: #f8f9fa;
+      border: 2px dashed #ccc;
+      border-radius: 12px;
+      padding: 15px;
+      margin-top: 15px;
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--accent-color);
+      word-wrap: break-word;
+      min-height: 55px;
+    }
+
+    .horoscope-select {
+      padding: 12px 20px;
+      border-radius: 25px;
+      border: 2px solid var(--primary-color);
+      font-size: 1rem;
+      font-weight: bold;
+      background: white;
+      cursor: pointer;
+      margin-top: 10px;
+      outline: none;
+    }
+
+    .stats-card {
+      border-color: var(--dark-color);
+      background-color: #fffdf8;
+    }
+
+    .stats-card h2 {
+      border-bottom: 2px dashed var(--primary-color);
+      padding-bottom: 10px;
+      margin-bottom: 15px;
+      word-wrap: break-word;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+      text-align: left;
+    }
+
+    .stat-box {
+      background: var(--bg-color);
+      padding: 16px;
+      border-radius: 12px;
+      border: 2px solid #e9ecef;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+
+    .stat-icon {
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #555;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+
+    .stat-value {
+      font-size: clamp(1.1rem, 3vw, 1.35rem);
+      font-weight: 900;
+      color: var(--accent-color);
+      font-family: var(--mono-font);
+      line-height: 1.25;
+    }
+
+    .stat-subtext {
+      font-size: 0.78rem;
+      color: #666;
+      margin-top: 6px;
+      font-style: italic;
+    }
+
+    .road-generator {
+      background-color: var(--dark-color);
+      color: #ffffff;
+      border-color: var(--primary-color);
+    }
+
+    .road-generator h2 {
+      color: var(--secondary-color);
+    }
+
+    #cross-reason {
+      font-size: clamp(1.1rem, 3vw, 1.35rem);
+      font-weight: 700;
+      margin-top: 15px;
+      min-height: 60px;
+      font-style: italic;
+      color: #f8f9fa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      background: rgba(255,255,255,0.07);
+      border-radius: 10px;
+      border: 1px dashed rgba(255,255,255,0.2);
+    }
+
+    .scanner-result {
+      font-weight: bold;
+      margin-top: 15px;
+      font-size: clamp(1rem, 3vw, 1.2rem);
+      min-height: 50px;
+      padding: 12px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+
+    .scanner-result.active-scan {
+      background-color: #fff3cd;
+      color: #856404;
+      border: 2px dashed #ffeeba;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      padding: 20px;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border: 8px solid var(--gold-color);
+      border-radius: 25px;
+      padding: 30px 20px;
+      max-width: 550px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 0 50px rgba(255, 215, 0, 0.8);
+      transform: scale(0.8);
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+    }
+
+    .modal-overlay.active .modal-box {
+      transform: scale(1);
+    }
+
+    .diploma-title {
+      font-size: 1.8rem;
+      color: var(--accent-color);
+      font-weight: 900;
+      font-family: var(--mono-font);
+      margin-bottom: 10px;
+    }
+
+    .diploma-seal {
+      font-size: 4.5rem;
+      margin: 15px 0;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding: 20px 10px;
+      font-size: 0.85rem;
+      opacity: 0.85;
+      border-top: 1px solid rgba(0,0,0,0.1);
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="news-ticker">
+    <span>🚨 NUJNE NOVICE:</span>
+    <div class="ticker-content">
+      Sosedov Franci je prižgal sesalec – Stopnja nevarnosti: RDEČA 🚨 | Kukuruzni indeks v porastu za +4% 🌽 | Picek Franci uradno okronan za "Piceka leta 2026" 👑 | Prečkanje ceste začasno omejeno zaradi prevelikega števila radovednih kokoši 🛣️
+    </div>
+  </div>
+
+  <header>
+    <h1 class="title">🐔 URADNI PORTAL MINISTRSTVA ZA PICEKE 🐔</h1>
+    <p class="subtitle">Dobrodošli na <strong>Picek.si</strong> – edini spletni strani v Sloveniji, katera zagotavlja 0 % koristnih informacij ter 100 % uradnega kokodakanja.</p>
+  </header>
+
+  <main>
+    <!-- Chicken Clicker Stage -->
+    <div class="card">
+      <h2>PRITISNI PICEKA ZA GLASEN "KOKO-DAK!" 🔊</h2>
+      <p>Vsak klik generira avtentičen zvočni signal piceka in poveča svetovno zalogo kokodakanja.</p>
+      
+      <div class="chicken-stage" id="chicken-stage">
+        <div id="chicken" class="chicken-avatar" title="Klikni me!">🐥</div>
+        <div id="golden-badge" class="golden-badge">👑 ZLATI PICEK MODE 👑</div>
+      </div>
+
+      <div>
+        <p>Skupno število sproženih kokodakov: <strong id="cluck-count" style="font-size: 1.5rem; color: var(--accent-color);">0</strong></p>
+        <button id="cluck-btn" class="btn">🔊 KOKO-DAK!</button>
+      </div>
+    </div>
+
+    <!-- NEW FEATURE: Chicken Translator -->
+    <div class="card">
+      <h2>🗣️ URADNI KOKOŠJI PREVAJALNIK</h2>
+      <p>Vpišite poljubno besedilo in Ministrstvo ga bo takoj prevedlo v uradno picek-jščino.</p>
+      <input type="text" id="translator-input" class="translator-input" placeholder="Vpiši besedilo tukaj (npr. 'Gremo na kavo')..." value="Danes je lep dan za kukuruz!">
+      <div id="translator-output" class="translator-output">BOK BOK! KOKO-DAK PI-PI-PI! 🌽</div>
+    </div>
+
+    <!-- Road Crossing Generator -->
+    <div class="card road-generator">
+      <h2>ZAKAJ JE PICEK PREČKAL CESTO? 🛣️</h2>
+      <p>Uradna preiskovalna komisija Ministrstva za Piceke je po 10 letih analize razkrila resnico.</p>
+      <button id="cross-btn" class="btn" style="background-color: var(--primary-color); box-shadow: 0 5px 0 #c76700;">GENERIRAJ RAZLOG</button>
+      <div id="cross-reason">Klikni zgornji gumb za odkritje skrivnosti...</div>
+    </div>
+
+    <!-- NEW FEATURE: Chicken Horoscope -->
+    <div class="card">
+      <h2>🔮 DNEVNI PICEK HOROSKOP</h2>
+      <p>Izberite vaše astrološko znamenje za napoved s strani Vrhovnega Petelina.</p>
+      <select id="horoscope-select" class="horoscope-select">
+        <option value="oven">♈ Oven (21. marec - 19. april)</option>
+        <option value="bik">♉ Bik (20. april - 20. maj)</option>
+        <option value="dvojcka">♊ Dvojčka (21. maj - 20. junij)</option>
+        <option value="rak">♋ Rak (21. junij - 22. julij)</option>
+        <option value="lev">♌ Lev (23. julij - 22. avgust)</option>
+        <option value="devica">♍ Devica (23. avgust - 22. september)</option>
+        <option value="tehtnica">♎ Tehtnica (23. september - 22. oktober)</option>
+        <option value="skorpijon">♏ Škorpijon (23. oktober - 21. november)</option>
+        <option value="strelec">♐ Strelec (22. november - 21. december)</option>
+        <option value="kozorog">♑ Kozorog (22. december - 19. januar)</option>
+        <option value="vodnar">♒ Vodnar (20. januar - 18. februar)</option>
+        <option value="ribi">♓ Ribi (19. februar - 20. marec)</option>
+      </select>
+      <button id="horoscope-btn" class="btn" style="background-color: #3a0ca3; box-shadow: 0 5px 0 #1a0066;">PREBERI DNEVNO USODO</button>
+      <div id="horoscope-result" class="scanner-result">Izberite znamenje in sprožite preroštvo.</div>
+    </div>
+
+    <!-- Picek Scanner -->
+    <div class="card">
+      <h2>DETEKTOR SKRITEGA PICEKA V TEBI 🔬</h2>
+      <p>Skeniramo vašo raven želje po kukuruzu in jutranjem kokodakanju.</p>
+      <button id="scan-btn" class="btn">ZAZNAJ MOJ NIVO PICEKA</button>
+      <div id="scan-result" class="scanner-result">Čakanje na skeniranje...</div>
+    </div>
+
+    <!-- Resized & Styled Stats Section -->
+    <div class="card stats-card">
+      <h2>URADNA (IN POVSEM NESMISELNA) PICEK STATISTIKA</h2>
+      <p>Spodnji podatki so osveženi v realnem času s pomočjo napredne kurje inteligence (K.I.).</p>
+      
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div>
+            <div class="stat-icon">🏃‍♂️💨</div>
+            <div class="stat-label">Uspeh prečkanja ceste</div>
+          </div>
+          <div>
+            <div class="stat-value">3.14 %</div>
+            <div class="stat-subtext">Ostalo je pojasnjeno kot "nepredviden promet"</div>
+          </div>
+        </div>
+
+        <div class="stat-box">
+          <div>
+            <div class="stat-icon">🌽</div>
+            <div class="stat-label">Pojedana kukuruz</div>
+          </div>
+          <div>
+            <div class="stat-value" id="grain-count">1.248.910</div>
+            <div class="stat-subtext">Zrna (Picek Franci vodi za 4 zrna)</div>
+          </div>
+        </div>
+
+        <div class="stat-box">
+          <div>
+            <div class="stat-icon">🦅</div>
+            <div class="stat-label">Zmožnost letenja</div>
+          </div>
+          <div>
+            <div class="stat-value">0.001 %</div>
+            <div class="stat-subtext">Najdaljši polet: 1.2 metra (ko se je ustrašil sesalca)</div>
+          </div>
+        </div>
+
+        <div class="stat-box">
+          <div>
+            <div class="stat-icon">🥚</div>
+            <div class="stat-label">Jajce ali Picek?</div>
+          </div>
+          <div>
+            <div class="stat-value">NEPOJASNJENO</div>
+            <div class="stat-subtext">Debata traja že od leta 1924</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="milestone-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="diploma-seal">🏆👑🐥</div>
+      <h2 class="diploma-title">URADNA DIPLOMA PICEKA LETA!</h2>
+      <p style="font-size: 1.1rem; margin: 15px 0; line-height: 1.5;">
+        Čestitke! Dosegli ste <strong>100 KOKODAKOV</strong>! <br>
+        Ministrstvo za Piceke vam s tem podeljuje uradni častni naziv:
+      </p>
+      <div style="background: var(--bg-color); border: 2px dashed var(--primary-color); padding: 12px; border-radius: 12px; font-weight: 900; font-size: 1.3rem; color: var(--accent-color); margin-bottom: 20px;">
+        🌟 V.I.P. (VERY IMPORTANT PICEK) 🌟
+      </div>
+      <p style="font-size: 0.9rem; font-style: italic; color: #555;">Odklopljen je ZLATI PICEK MODE!</p>
+      <button id="close-modal-btn" class="btn" style="background: var(--gold-color); color: #000; box-shadow: 0 5px 0 #c7a700; margin-top: 15px;">SPREJMI NATIV IN KOKODAKAJ NAPREJ!</button>
+    </div>
+  </div>
+
+  <footer>
+    <p><strong>PICEK.SI</strong> © 2026 | Uradni spletni dom vseh slovenskih picekov.</p>
+    <p>Noben picek ni bil poškodovan pri izdelavi te spletne strani. Vse pravice pridržane.</p>
+  </footer>
+
+  <script>
+    let cluckCount = 0;
+    let grainCount = 1248910;
+    let isGoldenMode = false;
+
+    const chickenEl = document.getElementById('chicken');
+    const chickenStage = document.getElementById('chicken-stage');
+    const cluckBtn = document.getElementById('cluck-btn');
+    const cluckCountEl = document.getElementById('cluck-count');
+    const goldenBadgeEl = document.getElementById('golden-badge');
+    const scanBtn = document.getElementById('scan-btn');
+    const scanResultEl = document.getElementById('scan-result');
+    const grainCountEl = document.getElementById('grain-count');
+    const crossBtn = document.getElementById('cross-btn');
+    const crossReasonEl = document.getElementById('cross-reason');
+    const modalEl = document.getElementById('milestone-modal');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+    const translatorInput = document.getElementById('translator-input');
+    const translatorOutput = document.getElementById('translator-output');
+    const horoscopeBtn = document.getElementById('horoscope-btn');
+    const horoscopeSelect = document.getElementById('horoscope-select');
+    const horoscopeResult = document.getElementById('horoscope-result');
+
+    let audioCtx = null;
+
+    function getAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playRealisticChickenSound() {
+      try {
+        const ctx = getAudioContext();
+        const now = ctx.currentTime;
+
+        const isSquawk = Math.random() > 0.6 || isGoldenMode;
+
+        if (isSquawk) {
+          const osc1 = ctx.createOscillator();
+          const osc2 = ctx.createOscillator();
+          const gain = ctx.createGain();
+
+          osc1.type = 'sawtooth';
+          osc2.type = 'triangle';
+
+          const startPitch = (isGoldenMode ? 750 : 550) + Math.random() * 100;
+          osc1.frequency.setValueAtTime(startPitch, now);
+          osc1.frequency.exponentialRampToValueAtTime(220, now + 0.35);
+
+          osc2.frequency.setValueAtTime(startPitch * 1.2, now);
+          osc2.frequency.exponentialRampToValueAtTime(180, now + 0.35);
+
+          gain.gain.setValueAtTime(0.01, now);
+          gain.gain.linearRampToValueAtTime(0.4, now + 0.05);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+
+          osc1.connect(gain);
+          osc2.connect(gain);
+          gain.connect(ctx.destination);
+
+          osc1.start(now);
+          osc2.start(now);
+          osc1.stop(now + 0.36);
+          osc2.stop(now + 0.36);
+
+        } else {
+          for (let i = 0; i < 2; i++) {
+            const delay = i * 0.09;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+
+            osc.type = 'triangle';
+            const pitch = 380 + (Math.random() * 60 - 30);
+            
+            osc.frequency.setValueAtTime(pitch, now + delay);
+            osc.frequency.exponentialRampToValueAtTime(160, now + delay + 0.07);
+
+            gain.gain.setValueAtTime(0.35, now + delay);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + delay + 0.07);
+
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+
+            osc.start(now + delay);
+            osc.stop(now + delay + 0.08);
+          }
+        }
+      } catch (e) {
+        console.log("Audio not supported", e);
+      }
+    }
+
+    function playFanfareSound() {
+      try {
+        const ctx = getAudioContext();
+        const now = ctx.currentTime;
+        const notes = [261.63, 329.63, 392.00, 523.25]; // C E G C
+        notes.forEach((freq, index) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now + index * 0.12);
+          gain.gain.setValueAtTime(0.3, now + index * 0.12);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + index * 0.12 + 0.3);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + index * 0.12);
+          osc.stop(now + index * 0.12 + 0.35);
+        });
+      } catch(e){}
+    }
+
+    function spawnFloatingText(text) {
+      const floatEl = document.createElement('div');
+      floatEl.className = 'floating-text';
+      floatEl.textContent = text;
+      
+      const xOffset = (Math.random() * 60) - 30;
+      floatEl.style.left = `calc(50% + ${xOffset}px)`;
+      floatEl.style.top = '10px';
+
+      chickenStage.appendChild(floatEl);
+
+      setTimeout(() => {
+        floatEl.remove();
+      }, 800);
+    }
+
+    function triggerCluck() {
+      cluckCount++;
+      cluckCountEl.textContent = cluckCount;
+
+      playRealisticChickenSound();
+
+      const soundTexts = isGoldenMode 
+        ? ["👑 ZLATI DA-DAK!", "🌟 VIP PICEK!", "✨ KIKIRIKI!", "🐣 MEGA KOKO!"]
+        : ["KOKO-DAK!", "BOK BOK!", "PI-PI-PI!", "KUKURU-KU!", "KOKO!"];
+        
+      const randomText = soundTexts[Math.floor(Math.random() * soundTexts.length)];
+      spawnFloatingText(randomText);
+
+      chickenEl.style.transform = `scale(1.35) rotate(${(Math.random() * 30) - 15}deg)`;
+      setTimeout(() => {
+        chickenEl.style.transform = 'scale(1) rotate(0deg)';
+      }, 150);
+
+      // Check 100 Clucks Milestone
+      if (cluckCount === 100) {
+        setTimeout(() => {
+          modalEl.classList.add('active');
+          playFanfareSound();
+          enableGoldenChickenMode();
+        }, 300);
+      }
+    }
+
+    function enableGoldenChickenMode() {
+      isGoldenMode = true;
+      chickenEl.textContent = '👑🐥';
+      chickenEl.classList.add('golden');
+      goldenBadgeEl.style.display = 'inline-block';
+    }
+
+    chickenEl.addEventListener('click', triggerCluck);
+    cluckBtn.addEventListener('click', triggerCluck);
+    closeModalBtn.addEventListener('click', () => {
+      modalEl.classList.remove('active');
+    });
+
+    function updateTranslation() {
+      const val = translatorInput.value.trim();
+      if (!val) {
+        translatorOutput.textContent = "🔊 ... (Picek tiho čaka) ...";
+        return;
+      }
+      const words = val.split(" ");
+      const picekWords = ["BOK-BOK", "KOKO-DAK", "PI-PI-PI", "KIKIRIKI", "KOKO", "CLUCK"];
+      let translated = words.map(() => picekWords[Math.floor(Math.random() * picekWords.length)]).join(" ");
+      translatorOutput.textContent = translated + " 🌽";
+    }
+
+    translatorInput.addEventListener('input', updateTranslation);
+
+    const horoscopes = {
+      oven: "Danes se izogibajte sosedovemu sesalcu. Zrna pšenice bodo sladka, a pazi na mačka!",
+      bik: "Zvezde pravijo, da boste danes našli najdebelejši kukuruz v celi vasi. Ne delite ga z nikomer.",
+      dvojcka: "Pol dneva boste kokodakali na levi strani ograje, pol pa na desni. Odločite se!",
+      rak: "Jutrišnji dan bo prinesel nejasnosti glede tega, ali ste bili prej vi ali jajce. Počivajte.",
+      lev: "Vaše perje bo danes sijalo bolj kot petelinov greben. Čas je za kikirikanje na ves glas!",
+      devica: "Pospravite gnezdo. Sosedova kokoš vas opazuje in ocenjuje vašo čistočo.",
+      tehtnica: "Težko se boste odločili, katero zrno pojesti prvo. Pojejte obe!",
+      skorpijon: "Nekdo vam zavida vaše mehko perje. Bodite previdni pri prečkanju ceste.",
+      strelec: "Danes je odličen dan za visok polet (vsaj do 15 centimetrov od tal).",
+      kozorog: "Trdoglavost vam bo pomagala prebiti še tako trdo jajčno lupino.",
+      vodnar: "Sanjali boste o letenju v tople kraje, a boste končali ob traktorju. Tudi to je nekaj!",
+      ribi: "Plavanje v lužici po dežju vam bo povrnilo energijo in dobro voljo."
+    };
+
+    horoscopeBtn.addEventListener('click', () => {
+      const selectedSign = horoscopeSelect.value;
+      horoscopeResult.textContent = "🔮 Vrhovni Petelini berejo zvezde...";
+      horoscopeBtn.disabled = true;
+
+      setTimeout(() => {
+        horoscopeResult.textContent = horoscopes[selectedSign];
+        horoscopeBtn.disabled = false;
+      }, 800);
+    });
+
+    const crossRoadReasons = [
+      "Ker je na drugi strani opazil bio-kukuruz s 10% popustom.",
+      "Da bi dokazal sosedovemu petelinu, da avtocesta ni ovira.",
+      "Ker je navigacija na telefonu rekla: 'Po 50 metrih prečkajte cesto'.",
+      "Da bi pobegnil pred sesalcem gospoda Francija.",
+      "Ker je slišal, da tam delijo brezplačne rdeče kapice za piceke.",
+      "Ker je hotel preveriti, zakaj je vsi ostali piceki stalno prečkajo.",
+      "Zaradi stave s sosednjo kokošjo za tri zrna pšenice.",
+      "Da bi prišel do najbližjega Wi-Fi signala za Picek.si!"
+    ];
+
+    crossBtn.addEventListener('click', () => {
+      crossReasonEl.textContent = "🔍 Ministrstvo preverja podatke s terena...";
+      crossBtn.disabled = true;
+
+      setTimeout(() => {
+        const randomIndex = Math.floor(Math.random() * crossRoadReasons.length);
+        crossReasonEl.textContent = `"${crossRoadReasons[randomIndex]}"`;
+        crossBtn.disabled = false;
+      }, 1000);
+    });
+
+    const funnyDiagnoses = [
+      "🐥 100% PICEK: Danes se raje pokrij z odejo in ne prečkaj ceste.",
+      "🐓 15% PICEK, 85% PETELIN: Zjutraj verjetno kikirikaš pred sosedi.",
+      "🍗 50% PICEK: Pol mehak, pol hrustljav. Popolna harmonija.",
+      "🚜 0% PICEK: Ti si v resnici traktorist, ki je zgrešil spletno stran.",
+      "🐣 99.9% PICEK: Stranka 'Za boljšo pšenico' te želi za predsednika!",
+      "🥚 88% PICEK: Še vedno se odločaš, ali si bil prej ti ali jajce."
+    ];
+
+    scanBtn.addEventListener('click', () => {
+      scanResultEl.textContent = "⏳ Analiziram prstni odtis in raven kukurudza...";
+      scanResultEl.classList.remove('active-scan');
+      scanBtn.disabled = true;
+
+      setTimeout(() => {
+        const randomIndex = Math.floor(Math.random() * funnyDiagnoses.length);
+        scanResultEl.textContent = funnyDiagnoses[randomIndex];
+        scanResultEl.classList.add('active-scan');
+        scanBtn.disabled = false;
+      }, 1400);
+    });
+
+    setInterval(() => {
+      grainCount += Math.floor(Math.random() * 5) + 1;
+      grainCountEl.textContent = grainCount.toLocaleString('sl-SI');
+    }, 2000);
+  </script>
+</body>
+</html>
