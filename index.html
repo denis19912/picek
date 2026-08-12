@@ -32,6 +32,17 @@
       position: relative;
       overflow-x: hidden;
       min-height: 100vh;
+      transition: background-color 0.3s ease;
+    }
+
+    body.alarm-active {
+      background-color: #ffe6e6 !important;
+      animation: emergencyFlash 0.5s infinite alternate;
+    }
+
+    @keyframes emergencyFlash {
+      0% { background-color: #ffe6e6; }
+      100% { background-color: #ffb3b3; }
     }
 
     /* Background decorative pattern */
@@ -154,10 +165,24 @@
       box-shadow: 0 2px 0 #8c0000;
     }
 
+    .btn-alarm {
+      background-color: #d00000;
+      box-shadow: 0 6px 0 #600000;
+      font-size: 1.2rem;
+      animation: pulseBtn 1.5s infinite;
+    }
+
+    @keyframes pulseBtn {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
+
     .chicken-stage {
       position: relative;
       display: inline-block;
       margin: 15px 0;
+      overflow: visible;
     }
 
     .chicken-avatar {
@@ -177,6 +202,18 @@
     .chicken-avatar.golden {
       filter: drop-shadow(0 0 25px rgba(255, 215, 0, 0.9));
       animation: goldenGlow 1.5s infinite alternate;
+    }
+
+    .chicken-avatar.running-panic {
+      animation: panicRun 2s linear infinite;
+    }
+
+    @keyframes panicRun {
+      0% { transform: translateX(-250px) scaleX(1) rotate(15deg); }
+      49% { transform: translateX(250px) scaleX(1) rotate(-15deg); }
+      50% { transform: translateX(250px) scaleX(-1) rotate(15deg); }
+      99% { transform: translateX(-250px) scaleX(-1) rotate(-15deg); }
+      100% { transform: translateX(-250px) scaleX(1) rotate(15deg); }
     }
 
     @keyframes goldenGlow {
@@ -235,6 +272,31 @@
       color: var(--accent-color);
       word-wrap: break-word;
       min-height: 55px;
+    }
+
+    .egg-wisdom {
+      font-size: 5rem;
+      cursor: pointer;
+      user-select: none;
+      display: inline-block;
+      transition: transform 0.2s ease;
+      margin: 15px 0;
+    }
+
+    .egg-wisdom:hover {
+      transform: scale(1.15) rotate(5deg);
+    }
+
+    .egg-wisdom.wobble {
+      animation: eggWobble 0.5s ease-in-out;
+    }
+
+    @keyframes eggWobble {
+      0% { transform: rotate(0deg); }
+      25% { transform: rotate(-15deg); }
+      50% { transform: rotate(15deg); }
+      75% { transform: rotate(-10deg); }
+      100% { transform: rotate(0deg); }
     }
 
     .horoscope-select {
@@ -423,7 +485,7 @@
 
   <div class="news-ticker">
     <span>🚨 NUJNE NOVICE:</span>
-    <div class="ticker-content">
+    <div class="ticker-content" id="news-ticker-text">
       Sosedov Franci je prižgal sesalec – Stopnja nevarnosti: RDEČA 🚨 | Kukuruzni indeks v porastu za +4% 🌽 | Picek Franci uradno okronan za "Piceka leta 2026" 👑 | Prečkanje ceste začasno omejeno zaradi prevelikega števila radovednih kokoši 🛣️
     </div>
   </div>
@@ -450,12 +512,61 @@
       </div>
     </div>
 
-    <!-- NEW FEATURE: Chicken Translator -->
+    <!-- NEW FEATURE 1: Emergency Vacuum Alarm -->
+    <div class="card" style="border-color: var(--accent-color); background: #fff5f5;">
+      <h2 style="color: var(--accent-color);">🚨 NUJNI ALARM: SESALEC SOSEDA FRANCIJA!</h2>
+      <p>Ob pritisku sprožite uradni alarm za paniko v kokošnjaku. Picek bo takoj začel brezglavo teči!</p>
+      <button id="alarm-btn" class="btn btn-alarm">⚠️ SPROŽI SESALNI ALARM!</button>
+      <div id="alarm-status" class="scanner-result" style="font-style: italic;">Sesalec je trenutno izklopljen. Piceki mirno pasejo pšenico.</div>
+    </div>
+
+    <!-- NEW FEATURE 2: Name Generator -->
+    <div class="card">
+      <h2>🏷️ GENERATOR URADNE PICEK TITULE</h2>
+      <p>Vnesite vaše ime in Ministrstvo vam bo podelilo plemiški ali uradniški kurji naziv.</p>
+      <input type="text" id="name-input" class="translator-input" placeholder="Vpiši svoje ime (npr. Marko)...">
+      <br>
+      <button id="title-btn" class="btn" style="background-color: #2a9d8f; box-shadow: 0 5px 0 #1b635a;">PODELI MI NAZIV</button>
+      <div id="title-output" class="translator-output">Čakanje na vnos kandidata...</div>
+    </div>
+
+    <!-- Chicken Translator -->
     <div class="card">
       <h2>🗣️ URADNI KOKOŠJI PREVAJALNIK</h2>
       <p>Vpišite poljubno besedilo in Ministrstvo ga bo takoj prevedlo v uradno picek-jščino.</p>
       <input type="text" id="translator-input" class="translator-input" placeholder="Vpiši besedilo tukaj (npr. 'Gremo na kavo')..." value="Danes je lep dan za kukuruz!">
       <div id="translator-output" class="translator-output">BOK BOK! KOKO-DAK PI-PI-PI! 🌽</div>
+    </div>
+
+    <!-- NEW FEATURE 3: Egg of Wisdom -->
+    <div class="card">
+      <h2>🥚 JAJCE MODROSTI VRHOVNEGA PETELINA</h2>
+      <p>Kliknite na jajce za globoko filozofsko misel iz gnezda.</p>
+      <div id="egg-wisdom" class="egg-wisdom" title="Klikni jajce!">🥚</div>
+      <div id="egg-output" class="scanner-result" style="background: #f8f9fa;">Klikni jajce in razkrij modrost...</div>
+    </div>
+
+    <!-- GEMINI AI FEATURE 1: Ask Vrhovni Petelin AI -->
+    <div class="card" style="border-color: #7209b7; background: #fcf8ff;">
+      <h2 style="color: #7209b7;">🤖 K.I. VPRAŠAJ VRHOVNEGA PETELINA (GEMINI AI)</h2>
+      <p>Zastavi poljubno vprašanje Vrhovnemu Petelinu. Naša Kurja Inteligenca (K.I.) vam bo odgovorila z vidika gnezda in pšenice!</p>
+      <input type="text" id="ai-question-input" class="translator-input" placeholder="Vprašaj npr.: 'Kako uspeti v življenju?' ali 'Zakaj sosed kosi travo?'...">
+      <br>
+      <button id="ai-ask-btn" class="btn" style="background-color: #7209b7; box-shadow: 0 5px 0 #4a007a;">VPRAŠAJ PETELINA 🧠</button>
+      <div id="ai-answer-output" class="translator-output" style="color: #4a007a; min-height: 70px;">Petelin čaka na vaše vprašanje... 🐔</div>
+    </div>
+
+    <!-- GEMINI AI FEATURE 2: Image Generation AI -->
+    <div class="card" style="border-color: #4361ee; background: #f0f4ff;">
+      <h2 style="color: #4361ee;">🎨 K.I. PORTRET PICEKA (IMAGEN AI SLIKAR)</h2>
+      <p>Napiši, kakšnega piceka naj umetniška K.I. nariše za vas (npr. 'Picek kot Batman', 'Picek na traktorju').</p>
+      <input type="text" id="ai-image-input" class="translator-input" placeholder="Npr. 'Picek v vesolju z zlato krono'..." value="Picek kot kralj z zlato krono in kukuruzom v roki">
+      <br>
+      <button id="ai-img-btn" class="btn" style="background-color: #4361ee; box-shadow: 0 5px 0 #1e32aa;">NARIŠI MOJEGA PICEKA 🖌️</button>
+      <div id="ai-image-container" style="margin-top: 15px; display: none;">
+        <div id="ai-image-status" style="font-weight: bold; margin-bottom: 10px; color: #1e32aa;"></div>
+        <img id="ai-chicken-img" src="" alt="AI Picek Portret" style="max-width: 100%; height: auto; border-radius: 15px; border: 5px solid var(--gold-color); box-shadow: 0 10px 20px rgba(0,0,0,0.15); display: none;">
+      </div>
     </div>
 
     <!-- Road Crossing Generator -->
@@ -466,7 +577,7 @@
       <div id="cross-reason">Klikni zgornji gumb za odkritje skrivnosti...</div>
     </div>
 
-    <!-- NEW FEATURE: Chicken Horoscope -->
+    <!-- Chicken Horoscope -->
     <div class="card">
       <h2>🔮 DNEVNI PICEK HOROSKOP</h2>
       <p>Izberite vaše astrološko znamenje za napoved s strani Vrhovnega Petelina.</p>
@@ -561,7 +672,7 @@
         🌟 V.I.P. (VERY IMPORTANT PICEK) 🌟
       </div>
       <p style="font-size: 0.9rem; font-style: italic; color: #555;">Odklopljen je ZLATI PICEK MODE!</p>
-      <button id="close-modal-btn" class="btn" style="background: var(--gold-color); color: #000; box-shadow: 0 5px 0 #c7a700; margin-top: 15px;">SPREJMI NATIV IN KOKODAKAJ NAPREJ!</button>
+      <button id="close-modal-btn" class="btn" style="background: var(--gold-color); color: #000; box-shadow: 0 5px 0 #c7a700; margin-top: 15px;">SPREJMI NAZIV IN KOKODAKAJ NAPREJ!</button>
     </div>
   </div>
 
@@ -574,6 +685,7 @@
     let cluckCount = 0;
     let grainCount = 1248910;
     let isGoldenMode = false;
+    let isAlarming = false;
 
     const chickenEl = document.getElementById('chicken');
     const chickenStage = document.getElementById('chicken-stage');
@@ -592,6 +704,121 @@
     const horoscopeBtn = document.getElementById('horoscope-btn');
     const horoscopeSelect = document.getElementById('horoscope-select');
     const horoscopeResult = document.getElementById('horoscope-result');
+    const alarmBtn = document.getElementById('alarm-btn');
+    const alarmStatus = document.getElementById('alarm-status');
+    const nameInput = document.getElementById('name-input');
+    const titleBtn = document.getElementById('title-btn');
+    const titleOutput = document.getElementById('title-output');
+    const eggWisdom = document.getElementById('egg-wisdom');
+    const eggOutput = document.getElementById('egg-output');
+
+    // Gemini AI Chatbot logic
+    const aiAskBtn = document.getElementById('ai-ask-btn');
+    const aiQuestionInput = document.getElementById('ai-question-input');
+    const aiAnswerOutput = document.getElementById('ai-answer-output');
+
+    async function fetchWithBackoff(url, options, maxRetries = 3) {
+      let delay = 1000;
+      for (let i = 0; i < maxRetries; i++) {
+        try {
+          const res = await fetch(url, options);
+          if (res.ok) return await res.json();
+        } catch (e) {}
+        await new Promise(r => setTimeout(r, delay));
+        delay *= 2;
+      }
+      throw new Error("Povezava ni uspela");
+    }
+
+    async function askPetelinAI() {
+      const q = aiQuestionInput.value.trim();
+      if (!q) {
+        aiAnswerOutput.textContent = "⚠️ Vpišite vprašanje za Vrhovnega Petelina!";
+        return;
+      }
+
+      aiAskBtn.disabled = true;
+      aiAnswerOutput.innerHTML = "🐥 <i>Vrhovni Petelin kljuva po tipkovnici in razmišlja...</i> ⌨️";
+
+      const systemPrompt = "Si Vrhovni Petelin in predsednik Ministrstva za Piceke na spletni strani Picek.si. Odgovarjaj v slovenščini v izjemno smešnem, absurdnem kurjem slogu. Vse življenjske težave ali vprašanja razloži skozi pšenico, kukuruz, sesalce sošeda Francija, ograje, jajca ali kikirikanje. Bodi kratek (2 do 3 stavke). Uporabljaj medmete kot 'BOK-BOK!', 'KOKO-DAK!', 'KIKIRIKI!'.";
+
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      const payload = {
+        contents: [{ parts: [{ text: q }] }],
+        systemInstruction: { parts: [{ text: systemPrompt }] }
+      };
+
+      try {
+        const data = await fetchWithBackoff(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (text) {
+          aiAnswerOutput.textContent = text;
+        } else {
+          aiAnswerOutput.textContent = "🐔 BOK-BOK! Petelin je pozabil odgovor, ker je uvidel zrno pšenice!";
+        }
+      } catch (err) {
+        aiAnswerOutput.textContent = "🚨 K.I. Petelin se je ustrašil sesalca in prekinil povezavo! Poskusite znova.";
+      } finally {
+        aiAskBtn.disabled = false;
+      }
+    }
+
+    aiAskBtn.addEventListener('click', askPetelinAI);
+
+    // Gemini Imagen Image Generator Logic
+    const aiImgBtn = document.getElementById('ai-img-btn');
+    const aiImageInput = document.getElementById('ai-image-input');
+    const aiImageContainer = document.getElementById('ai-image-container');
+    const aiChickenImg = document.getElementById('ai-chicken-img');
+    const aiImageStatus = document.getElementById('ai-image-status');
+
+    async function generateChickenImageAI() {
+      const userPrompt = aiImageInput.value.trim() || "Picek kot kralj z zlato krono";
+
+      aiImgBtn.disabled = true;
+      aiImageContainer.style.display = "block";
+      aiChickenImg.style.display = "none";
+      aiImageStatus.textContent = "🎨 Slikar Picek meša barve in slika z peresom... (počakajte trenutek)";
+
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/imagen-4.0-generate-001:predict?key=${apiKey}`;
+      const fullPrompt = `funny humorous cartoon illustration of a chicken, cute meme style: ${userPrompt}`;
+
+      const payload = {
+        instances: [{ prompt: fullPrompt }],
+        parameters: { sampleCount: 1 }
+      };
+
+      try {
+        const data = await fetchWithBackoff(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        const base64 = data?.predictions?.[0]?.bytesBase64Encoded;
+        if (base64) {
+          aiChickenImg.src = `data:image/png;base64,${base64}`;
+          aiChickenImg.style.display = "inline-block";
+          aiImageStatus.textContent = `🖼️ Uradna umetnina Ministrstva: "${userPrompt}"`;
+        } else {
+          aiImageStatus.textContent = "⚠️ Slikarju je zmanjkalo barve (poskusite znova)!";
+        }
+      } catch (err) {
+        aiImageStatus.textContent = "🚨 Napaka pri slikanju! Picek je polil barvo po platnu.";
+      } finally {
+        aiImgBtn.disabled = false;
+      }
+    }
+
+    aiImgBtn.addEventListener('click', generateChickenImageAI);
 
     let audioCtx = null;
 
@@ -611,7 +838,7 @@
         const ctx = getAudioContext();
         const now = ctx.currentTime;
 
-        const isSquawk = Math.random() > 0.6 || isGoldenMode;
+        const isSquawk = Math.random() > 0.6 || isGoldenMode || isAlarming;
 
         if (isSquawk) {
           const osc1 = ctx.createOscillator();
@@ -621,7 +848,7 @@
           osc1.type = 'sawtooth';
           osc2.type = 'triangle';
 
-          const startPitch = (isGoldenMode ? 750 : 550) + Math.random() * 100;
+          const startPitch = (isGoldenMode ? 750 : (isAlarming ? 900 : 550)) + Math.random() * 100;
           osc1.frequency.setValueAtTime(startPitch, now);
           osc1.frequency.exponentialRampToValueAtTime(220, now + 0.35);
 
@@ -666,6 +893,29 @@
       } catch (e) {
         console.log("Audio not supported", e);
       }
+    }
+
+    function playAlarmSiren() {
+      try {
+        const ctx = getAudioContext();
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(800, now);
+        osc.frequency.linearRampToValueAtTime(400, now + 0.4);
+        osc.frequency.linearRampToValueAtTime(800, now + 0.8);
+
+        gain.gain.setValueAtTime(0.2, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.85);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start(now);
+        osc.stop(now + 0.85);
+      } catch(e){}
     }
 
     function playFanfareSound() {
@@ -717,10 +967,12 @@
       const randomText = soundTexts[Math.floor(Math.random() * soundTexts.length)];
       spawnFloatingText(randomText);
 
-      chickenEl.style.transform = `scale(1.35) rotate(${(Math.random() * 30) - 15}deg)`;
-      setTimeout(() => {
-        chickenEl.style.transform = 'scale(1) rotate(0deg)';
-      }, 150);
+      if (!isAlarming) {
+        chickenEl.style.transform = `scale(1.35) rotate(${(Math.random() * 30) - 15}deg)`;
+        setTimeout(() => {
+          chickenEl.style.transform = 'scale(1) rotate(0deg)';
+        }, 150);
+      }
 
       // Check 100 Clucks Milestone
       if (cluckCount === 100) {
@@ -743,6 +995,76 @@
     cluckBtn.addEventListener('click', triggerCluck);
     closeModalBtn.addEventListener('click', () => {
       modalEl.classList.remove('active');
+    });
+
+    // Vacuum Alarm Feature Logic
+    alarmBtn.addEventListener('click', () => {
+      if (isAlarming) return;
+      isAlarming = true;
+
+      document.body.classList.add('alarm-active');
+      chickenEl.classList.add('running-panic');
+      alarmStatus.textContent = "🚨 POZOR! SESALEC JE PRIPLOPEJEV! PICEK BEŽI V PANIKI!";
+      alarmStatus.style.color = "#d00000";
+
+      playAlarmSiren();
+      let alarmCount = 0;
+      const alarmInterval = setInterval(() => {
+        playRealisticChickenSound();
+        spawnFloatingText("AAA! SESALEC! 🧹");
+        alarmCount++;
+        if (alarmCount >= 6) {
+          clearInterval(alarmInterval);
+          setTimeout(() => {
+            document.body.classList.remove('alarm-active');
+            chickenEl.classList.remove('running-panic');
+            alarmStatus.textContent = "✅ Sesalec je ugasnjen. Picek se je skril v slamo.";
+            alarmStatus.style.color = "#2a9d8f";
+            isAlarming = false;
+          }, 1000);
+        }
+      }, 700);
+    });
+
+    // Picek Title Generator
+    const prefixes = ["Dr.", "Graf", "Ministr", "Vitez", "Vrhovni", "Baron", "Profesor", "Kapitan"];
+    const middles = ["Puhasti", "Kukuruzni", "Kljuvajoči", "Pernati", "Hrustljavi", "Kokodakalni", "Zlati"];
+    const suffixes = ["Kukuruzovič", "Pipca Veliki", "Picek III.", "Gnezdič", "Koko Šanel", "Kokoškov", "Zrnkovič"];
+
+    titleBtn.addEventListener('click', () => {
+      const name = nameInput.value.trim();
+      if (!name) {
+        titleOutput.textContent = "⚠️ Prosimo, vpišite ime za prejem plemiškega kurjega naziva!";
+        return;
+      }
+
+      const p = prefixes[Math.floor(Math.random() * prefixes.length)];
+      const m = middles[Math.floor(Math.random() * middles.length)];
+      const s = suffixes[Math.floor(Math.random() * suffixes.length)];
+
+      titleOutput.textContent = `👑 Uradni naziv za ${name}: "${p} ${m} ${s}"!`;
+    });
+
+    // Egg Wisdom Logic
+    const eggWisdoms = [
+      "Kdor zjutraj kikirika, mu sosed prej vrže copat.",
+      "Nisi izgubljen, samo ograja je previsoka.",
+      "Bolje kukuruz v roki kot maček na strehi.",
+      "Tudi najdaljši polet piceka se konča v luži.",
+      "Ne pretvarjaj se, da si petelin, če nimaš rdečega grebena.",
+      "Jajce, ki predolgo čaka, postane trdo kuhano.",
+      "Najboljša pšenica je tista, ki pade iz sosedove vreče."
+    ];
+
+    eggWisdom.addEventListener('click', () => {
+      eggWisdom.classList.add('wobble');
+      eggOutput.textContent = "🥚 Jajce puca od modrosti...";
+
+      setTimeout(() => {
+        eggWisdom.classList.remove('wobble');
+        const randomWisdom = eggWisdoms[Math.floor(Math.random() * eggWisdoms.length)];
+        eggOutput.textContent = `✨ "${randomWisdom}"`;
+      }, 500);
     });
 
     function updateTranslation() {
